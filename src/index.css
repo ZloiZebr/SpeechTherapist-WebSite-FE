@@ -1,0 +1,32 @@
+:root {
+  --bg: #fffef5;          /* кремовый / «бумага» */
+  --card: #ffffff;
+  --text: #5a3a2a;        /* тёплый коричневый вместо чёрного */
+  --text-light: #8a5a45;
+  --accent: #e8a0c3;      /* нежный розовый */
+  --accent-dark: #d47a9a;
+  --blue-soft: #b8d4e8;   /* мягкий голубой, как на иллюстрациях */
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Caveat', cursive, sans-serif; /* для заголовков */
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Скругления и «воздух» */
+.round { border-radius: var(--radius); }
+.card {
+  background: var(--card);
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}

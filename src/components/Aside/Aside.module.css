@@ -1,0 +1,35 @@
+.aside {
+  background: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+  padding: 24px 16px;
+  min-height: 100%;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #495057;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.item:hover {
+  background: #e9ecef;
+}
+
+.itemActive {
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+@media (max-width: 768px) {
+  .aside {
+    display: none;
+  }
+}

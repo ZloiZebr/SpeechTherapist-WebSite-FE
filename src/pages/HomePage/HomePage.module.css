@@ -1,0 +1,122 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 0 40px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  color: #8a2b60;
+  margin: 0 0 14px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #4a2040;
+  margin: 0 0 24px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #8a2b60;
+  margin: 0 0 18px;
+}
+
+/* Единые кнопки — такие же на всех страницах */
+.button,
+.buttonOutline {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.button {
+  background: #a8326e;
+  color: #fff;
+}
+
+.button:hover {
+  background: #8a2b60;
+}
+
+.buttonOutline {
+  border: 1px solid rgba(168, 50, 110, 0.5);
+  color: #8a2b60;
+}
+
+.buttonOutline:hover {
+  background: rgba(168, 50, 110, 0.1);
+}
+
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.mainImage {
+  display: block;
+  width: 100%;
+  margin: 16px auto 32px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+}
+
+.sideLeft,
+.sideRight {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.asideTitle {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: #8a2b60;
+  text-align: center;
+}
+
+.sideRight {
+  min-height: 200px; /* заглушка, чтобы пустая колонка не схлопнулась */
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sideLeft {
+    order: 2; /* на телефоне форма уедет под контент */
+  }
+}
