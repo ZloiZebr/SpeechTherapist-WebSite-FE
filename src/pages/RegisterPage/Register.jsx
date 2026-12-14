@@ -16,14 +16,26 @@ function Register() {
   const setField = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    try {
-      await dispatch(register({ email, password, name, surname })).unwrap()
-      navigate('/')
-    } catch {
-      // ошибка уже в сторе
-    }
+  e.preventDefault();
+  
+  // Проверяем, заполнены ли все поля
+  if (!form.name || !form.surname || !form.email || !form.password) {
+    console.log('Заполните все поля');
+    return;
   }
+
+  try {
+    await dispatch(register({
+      email: form.email,
+      password: form.password,
+      name: form.name,
+      surname: form.surname
+    })).unwrap();
+    navigate('/');
+  } catch (error) {
+    console.error('Ошибка регистрации:', error);
+  }
+};
 
   return (
     <section className={styles.page}>
