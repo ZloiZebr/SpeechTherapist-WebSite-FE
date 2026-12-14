@@ -1,41 +1,52 @@
-import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate, Link } from 'react-router-dom'
-import { register, selectAuthStatus, selectAuthError } from '@/store/slices/auth'
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, Link } from 'react-router-dom';
+import { register, selectAuthStatus, selectAuthError } from '@/store/slices/auth';
 
-import styles from './Register.module.css'
+import styles from './Register.module.css';
 
 function Register() {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const status = useSelector(selectAuthStatus)
-  const error = useSelector(selectAuthError)
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const status = useSelector(selectAuthStatus);
+  const error = useSelector(selectAuthError);
 
-  const [form, setForm] = useState({ email: '', name: '', surname: '', password: '' })
+  const [form, setForm] = useState({ email: '', name: '', surname: '', password: '' });
+  const [validationErrors, setValidationErrors] = useState({});
 
-  const setField = (field) => (e) => setForm({ ...form, [field]: e.target.value })
+  const setField = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+
+  const validateForm = () => {
+    const errors = {};
+    if (!form.name) errors.name = 'Введите имя';
+    if (!form.surname) errors.surname = 'Введите фамилию';
+    if (!form.email || !/\S+@\S+\.\S+/.test(form.email)) errors.email = 'Введите корректный email';
+    if (!form.password || form.password.length < 8) errors.password = 'Пароль должен быть минимум 8 символов';
+    return errors;
+  };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  
-  // Проверяем, заполнены ли все поля
-  if (!form.name || !form.surname || !form.email || !form.password) {
-    console.log('Заполните все поля');
-    return;
-  }
+    e.preventDefault();
+    const errors = validateForm();
+    
+    if (Object.keys(errors).length > 0) {
+      setValidationErrors(errors);
+      return;
+    }
 
-  try {
-    await dispatch(register({
-      email: form.email,
-      password: form.password,
-      name: form.name,
-      surname: form.surname
-    })).unwrap();
-    navigate('/');
-  } catch (error) {
-    console.error('Ошибка регистрации:', error);
-  }
-};
+    try {
+      await dispatch(register({
+        email: form.email,
+        password: form.password,
+        name: form.name,
+        surname: form.surname
+      })).unwrap();
+      navigate('/');
+    } catch (error) {
+      console.error('Ошибка регистрации:', error);
+      setValidationErrors({ general: error.message });
+    }
+  };
 
   return (
     <section className={styles.page}>
@@ -44,34 +55,51 @@ function Register() {
 
         <label>
           Имя
-          <input value={form.name} onChange={setField('name')} required />
+          <input 
+            value={form.name} 
+            onChange={setField('name')} 
+            required 
+          />
+          {validationErrors.name && <span className={styles.error}>{validationErrors.name}</span>}
         </label>
 
         <label>
           Фамилия
-          <input value={form.surname} onChange={setField('surname')} required />
+          <input 
+            value={form.surname} 
+            onChange={setField('surname')} 
+            required 
+          />
+          {validationErrors.surname && <span className={styles.error}>{validationErrors.surname}</span>}
         </label>
 
         <label>
           Email
-          <input type="email" value={form.email} onChange={setField('email')} required />
+          <input 
+            type="email" 
+            value={form.email} 
+            onChange={setField('email')} 
+            required 
+          />
+          {validationErrors.email && <span className={styles.error}>{validationErrors.email}</span>}
         </label>
 
         <label>
           Пароль (минимум 8 символов)
-          <input
-            type="password"
-            minLength={8}
-            value={form.password}
-            onChange={setField('password')}
-            required
+          <input 
+            type="password" 
+            minLength={8} 
+            value={form.password} 
+            onChange={setField('password')} 
+            required 
           />
+          {validationErrors.password && <span className={styles.error}>{validationErrors.password}</span>}
         </label>
 
         {error && <p className={styles.error}>{error}</p>}
 
         <button type="submit" disabled={status === 'loading'}>
-          {status === 'loading' ? 'Создаём…' : 'Зарегистрироваться'}
+          {status === 'loading' ? 'Создаём...' : 'Зарегистрироваться'}
         </button>
 
         <p className={styles.hint}>
@@ -79,7 +107,7 @@ function Register() {
         </p>
       </form>
     </section>
-  )
+  );
 }
 
-export default Register
+export default Register;
