@@ -1,18 +1,27 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  fetchMedia,
+  selectSectionMedia,
+  selectMediaLoading,
+} from '@/store/slices/media'
+
 import styles from './PhotoCarousel.module.css'
 
-const SLIDES = [
-  { type: 'video', src: '/videos/my_cabinet_1.mp4'},
-  { type: 'photo', src: '/photos/photo_1.jpg' },
-  { type: 'video', src: '/videos/lesson_1.mp4' },
-  { type: 'photo', src: '/photos/photo_2.jpg' },
-  { type: 'video', src: '/videos/lesson_2.mp4' },
-  { type: 'photo', src: '/photos/photo_3.jpg' },
-]
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const fileUrl = (path) => `${API_URL}${path}`
 
 function PhotoCarousel() {
+  const dispatch = useDispatch()
+  const items = useSelector(selectSectionMedia('carousel'))
+  const isLoading = useSelector(selectMediaLoading)
+
   const [index, setIndex] = useState(0)
   const videoRefs = useRef([])
+
+  useEffect(() => {
+    dispatch(fetchMedia('carousel'))
+  }, [dispatch])
 
   const pauseVideos = () => {
     videoRefs.current.forEach((video) => {
@@ -22,11 +31,16 @@ function PhotoCarousel() {
 
   const goTo = (i) => {
     pauseVideos()
-    setIndex((i + SLIDES.length) % SLIDES.length)
+    setIndex((i + items.length) % items.length)
   }
 
   const prev = () => goTo(index - 1)
   const next = () => goTo(index + 1)
+
+  if (isLoading && items.length === 0) {
+    return <p style={{ textAlign: 'center' }}>Загрузка…</p>
+  }
+  if (items.length === 0) return null
 
   return (
     <div className={styles.wrap}>
@@ -44,12 +58,12 @@ function PhotoCarousel() {
             className={styles.track}
             style={{ transform: `translateX(-${index * 100}%)` }}
           >
-            {SLIDES.map((slide, i) => (
-              <div className={styles.slide} key={slide.src}>
-                {slide.type === 'video' ? (
+            {items.map((item, i) => (
+              <div className={styles.slide} key={item.id}>
+                {item.media_type === 'video' ? (
                   <video
                     ref={(el) => { videoRefs.current[i] = el }}
-                    src={slide.src}
+                    src={fileUrl(item.url)}
                     controls
                     preload="metadata"
                     className={styles.media}
@@ -58,8 +72,8 @@ function PhotoCarousel() {
                   </video>
                 ) : (
                   <img
-                    src={slide.src}
-                    alt={`Занятие с логопедом ${i + 1}`}
+                    src={fileUrl(item.url)}
+                    alt={item.title || 'Занятие с логопедом'}
                     className={styles.media}
                   />
                 )}
@@ -78,9 +92,9 @@ function PhotoCarousel() {
       </div>
 
       <div className={styles.dots}>
-        {SLIDES.map((slide, i) => (
+        {items.map((item, i) => (
           <button
-            key={slide.src}
+            key={item.id}
             onClick={() => goTo(i)}
             aria-label={`Слайд ${i + 1}`}
             className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
