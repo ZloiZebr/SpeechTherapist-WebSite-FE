@@ -15,14 +15,14 @@ function Login() {
   const [password, setPassword] = useState('')
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    try {
-        await dispatch(login(email, password))
-        navigate('/')
-    } catch {
-        // ошибка уже в сторе
-    }
-    }
+  e.preventDefault()
+  try {
+    await dispatch(login({ email, password })).unwrap()
+    navigate('/')
+  } catch {
+    // ошибка уже в сторе
+  }
+}
 
   return (
     <section className={styles.page}>

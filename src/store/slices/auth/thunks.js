@@ -1,65 +1,90 @@
-import { api, tokens } from '@/api/client'
-import {
-  loginRequest, loginSuccess, loginFailure,
-  registerRequest, registerSuccess, registerFailure,
-  meRequest, meSuccess, meFailure, logout,
-} from './actions'
+import { createAsyncThunk } from '@reduxjs/toolkit'
 
-export const login = (email, password) => async (dispatch) => {
-  dispatch(loginRequest())
-  try {
-    // OAuth2-форма: username играет роль email
-    const form = new URLSearchParams({ username: email, password })
-    const { data } = await api.post('/users/token', form)
-    tokens.set(data)
+import { api } from '@/api/client'
 
-    const { data: user } = await api.get('/users/me')
-    dispatch(loginSuccess(user))
-    return user
-  } catch (error) {
-    dispatch(loginFailure(error.message))
-    throw error
-  }
-}
+export const login = createAsyncThunk(
+  'auth/login',
+  async ({ email, password }, { rejectWithValue }) => {
+    try {
+      const body = new URLSearchParams({ username: email, password })
+      const { data: tokens } = await api.post('/users/token', body, {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      })
 
-export const register = (payload) => async (dispatch) => {
-  dispatch(registerRequest())
-  try {
-    const { data: user } = await api.post('/users', {
-      email: payload.email,
-      name: payload.name,
-      surname: payload.surname,
-      password: payload.password,
-    })
-    dispatch(registerSuccess(user))
-    return user
-  } catch (error) {
-    dispatch(registerFailure(error.message))
-    throw error
-  }
-}
+      const { data: user } = await api.get('/users/me', {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      })
 
-export const fetchMe = () => async (dispatch) => {
-  if (!tokens.access) return
-  dispatch(meRequest())
-  try {
-    const { data: user } = await api.get('/users/me')
-    dispatch(meSuccess(user))
-  } catch {
-    tokens.clear()
-    dispatch(meFailure())
-  }
-}
+      return { tokens, user }
+    } catch (e) {
+      const message =
+        e.response?.data?.detail || 'Не удалось войти. Попробуйте позже.'
+      return rejectWithValue(message)
+    }
+  },
+)
 
-export const logoutUser = () => async (dispatch) => {
-  const refreshToken = tokens.refresh
-  tokens.clear()
-  dispatch(logout())
+export const logoutUser = createAsyncThunk('auth/logout', async () => {
+  const refreshToken = localStorage.getItem('refresh_token')
   if (refreshToken) {
     try {
       await api.post('/users/logout', { refresh_token: refreshToken })
     } catch {
-      // сессия могла уже истечь — не страшно
+      // даже если бэкенд недоступен — выходим локально
     }
   }
+  localStorage.removeItem('access_token')
+  localStorage.removeItem('refresh_token')
+})
+
+export const register = createAsyncThunk(
+  'auth/register',
+  async ({ email, password, name, surname }, { rejectWithValue }) => {
+    try {
+      const { data: user } = await api.post('/users', {
+        email,
+        password,
+        name,
+        surname,
+      })
+
+      // после успешной регистрации сразу входим
+      const body = new URLSearchParams({ username: email, password })
+      const { data: tokens } = await api.post('/users/token', body, {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      })
+      localStorage.setItem('access_token', tokens.access_token)
+      localStorage.setItem('refresh_token', tokens.refresh_token)
+
+      const { data: me } = await api.get('/users/me', {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      })
+      return me
+    } catch (e) {
+  console.log('что поймали в catch:', e)
+  const message =
+    e.response?.data?.detail || 'Не удалось войти. Попробуйте позже.'
+  return rejectWithValue(message)
 }
+  },
+)
+
+export const fetchMe = createAsyncThunk(
+  'auth/fetchMe',
+  async (_, { rejectWithValue }) => {
+    const accessToken = localStorage.getItem('access_token')
+    if (!accessToken) return rejectWithValue('Не авторизован')
+
+    try {
+      const { data: user } = await api.get('/users/me', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      })
+      return user
+    } catch (e) {
+      const message = e.response?.data?.detail || 'Сессия недействительна'
+      localStorage.removeItem('access_token')
+      localStorage.removeItem('refresh_token')
+      return rejectWithValue(message)
+    }
+  },
+)

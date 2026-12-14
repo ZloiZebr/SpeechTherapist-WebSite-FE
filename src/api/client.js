@@ -18,13 +18,6 @@ export const tokens = {
   },
 }
 
-export class ApiError extends Error {
-  constructor(status, detail) {
-    super(detail || `Ошибка ${status}`)
-    this.status = status
-  }
-}
-
 export const api = axios.create({
   baseURL: API_URL,
 })
@@ -42,7 +35,6 @@ api.interceptors.request.use((config) => {
 let refreshPromise = null
 
 async function refreshTokens() {
-  // если refresh уже идёт — ждём его, чтобы параллельные запросы не обновляли токен каждый сам по себе
   if (!refreshPromise) {
     refreshPromise = axios
       .post(`${API_URL}/users/refresh`, { refresh_token: tokens.refresh })
@@ -57,7 +49,7 @@ async function refreshTokens() {
   return refreshPromise
 }
 
-// Ответ с 401 — пробуем обновить токен и повторить запрос один раз
+// Единственный перехватчик ответов
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -67,6 +59,9 @@ api.interceptors.response.use(
     const path = original?.url || ''
     const isAuthPath = path.includes('/users/refresh') || path.includes('/users/logout') || path.includes('/users/token')
 
+    // Сохраняем оригинальное сообщение об ошибке
+    let detail = error.response?.data?.detail || `Ошибка ${error.response?.status || 0}`
+    
     if (
       error.response?.status === 401 &&
       tokens.refresh &&
@@ -82,14 +77,10 @@ api.interceptors.response.use(
       }
     }
 
-    // нормализуем ошибку для редьюсеров
-    let detail = `Ошибка ${error.response?.status || 0}`
-    const data = error.response?.data
-    if (data?.detail) {
-      detail = Array.isArray(data.detail)
-        ? data.detail.map((e) => `${e.loc?.[1] ?? ''}: ${e.msg}`).join('; ')
-        : data.detail
-    }
-    return Promise.reject(new ApiError(error.response?.status, detail))
+    // Возвращаем оригинальную ошибку с сохранением всех данных
+    return Promise.reject({
+      ...error,
+      detail: detail
+    })
   }
 )

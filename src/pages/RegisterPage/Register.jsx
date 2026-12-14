@@ -18,8 +18,8 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      await dispatch(register(form))
-      navigate('/login')
+      await dispatch(register({ email, password, name, surname })).unwrap()
+      navigate('/')
     } catch {
       // ошибка уже в сторе
     }

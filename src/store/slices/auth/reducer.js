@@ -45,9 +45,52 @@ const authReducer = (state = initialState, action) => {
     case LOGOUT:
       return { ...initialState }
 
+      case 'auth/login/pending':
+      return { ...state, status: 'loading', error: null }
+
+    case 'auth/login/fulfilled': {
+      const { tokens, user } = action.payload
+      localStorage.setItem('access_token', tokens.access_token)
+      localStorage.setItem('refresh_token', tokens.refresh_token)
+      return {
+        ...state,
+        user,
+        isAuthenticated: true,
+        status: 'succeeded',
+        error: null,
+      }
+    }
+
+    case 'auth/login/rejected':
+      return {
+        ...state,
+        status: 'failed',
+        error: action.payload || 'Ошибка входа',
+        isAuthenticated: false,
+      }
+
+    case 'auth/logout/fulfilled':
+      return { ...initialState }
+    
+    case 'auth/fetchMe/pending':
+      return { ...state, status: 'loading', error: null }
+
+    case 'auth/fetchMe/fulfilled':
+      return {
+        ...state,
+        user: action.payload,
+        isAuthenticated: true,
+        status: 'succeeded',
+        error: null,
+      }
+
+    case 'auth/fetchMe/rejected':
+      return { ...state, status: 'idle', isAuthenticated: false, error: null }
+
     default:
       return state
   }
 }
 
+    
 export default authReducer
