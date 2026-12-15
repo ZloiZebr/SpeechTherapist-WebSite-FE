@@ -7,11 +7,12 @@ import logo from '../../assets/logo.jpg'
 
 const MENU = [
   { path: '/', label: 'Главная' },
-  { path: '/services', label: 'Оказываемые услуги' },
-  { path: '/documentation', label: 'Документация' },
+  { path: '/services', label: 'Услуги' },
+  { path: '/parents', label: 'Родителям' },
+  { path: '/gallery', label: 'Галерея' },
   { path: '/about', label: 'Обо мне' },
-  { path: '/contacts', label: 'Контакты' },
   { path: '/reviews', label: 'Отзывы' },
+  { path: '/contacts', label: 'Контакты' },
 ]
 
 function Header() {

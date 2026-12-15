@@ -1,9 +1,19 @@
 import { Link } from 'react-router-dom'
 import PhotoCarousel from '@/components/PhotoCarousel'
 import FeedbackForm from '@/components/FeedbackForm'
+import ArticlesList from '@/components/ArticlesList' // добавляем импорт компонента
 import styles from './HomePage.module.css'
-
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { fetchArticles } from '@/store/slices/articles/thunks'
+  
 function HomePage() {
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(fetchArticles())
+  }, [dispatch])
+  
   return (
     <div className={styles.layout}>
       <aside className={styles.sideLeft}>
@@ -39,7 +49,7 @@ function HomePage() {
       </main>
 
       <aside className={styles.sideRight}>
-        {/* Завтра здесь будет список статей */}
+        <ArticlesList />
       </aside>
     </div>
   )

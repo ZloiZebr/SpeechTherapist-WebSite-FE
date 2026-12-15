@@ -120,3 +120,68 @@
     order: 2; /* на телефоне форма уедет под контент */
   }
 }
+
+/* Добавляем стили для компонента ArticlesList в HomePage.module.css */
+
+.articlesList {
+  width: 100%;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.articleItem {
+  padding: 16px;
+  border-radius: 10px;
+  background: #f8f8f8;
+  margin-bottom: 16px;
+  transition: background 0.2s;
+}
+
+.articleItem:hover {
+  background: #f2f2f2;
+}
+
+.articleTitle {
+  font-size: 1.1rem;
+  color: #8a2b60;
+  margin: 0 0 8px;
+}
+
+.articleSummary {
+  font-size: 0.9rem;
+  color: #4a2040;
+  margin: 0 0 12px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #888;
+  align-items: center;
+}
+
+.likeIcon,
+.viewIcon {
+  display: flex;
+  align-items: center;
+}
+
+.likeIcon svg,
+.viewIcon svg {
+  margin-right: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .articlesList {
+    padding: 16px;
+  }
+
+  .articleItem {
+    padding: 12px;
+  }
+}
