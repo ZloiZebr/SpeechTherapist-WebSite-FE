@@ -1,0 +1,118 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  color: #4a1933;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #666;
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table th {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.table td {
+  padding: 12px;
+  font-size: 14px;
+  color: #333;
+  border-top: 1px solid #e3d0dd;
+  vertical-align: top;
+}
+
+.table tbody tr:hover {
+  background: #faf3f7;
+}
+
+.nameCell {
+  font-weight: 600;
+  color: #4a1933;
+  white-space: nowrap;
+}
+
+.descCell {
+  max-width: 320px;
+}
+
+.priceCell {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.centerCell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.actionCell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.purchaseButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.purchaseButton:hover {
+  background: #6e224d;
+}
+
+.purchaseButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.purchasedNote {
+  font-size: 12px;
+  color: #2e7d32;
+}
+
+.authNote {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+.note {
+  color: #666;
+  font-size: 15px;
+  text-align: center;
+}
+
+.noteError {
+  color: #c62828;
+  font-size: 14px;
+  text-align: center;
+}

@@ -2,8 +2,8 @@ import styles from './Header.module.css'
 import { NavLink } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { selectUser, selectIsAuthenticated, logoutUser } from '@/store/slices/auth'
 import logo from '../../assets/logo.jpg'
+import { selectUser, selectIsAuthenticated, selectIsAdmin, logoutUser } from '@/store/slices/auth';
 
 const MENU = [
   { path: '/', label: 'Главная' },
@@ -18,8 +18,9 @@ const MENU = [
 function Header() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const user = useSelector(selectUser)
-  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const user = useSelector(selectUser);
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const isAdmin = useSelector(selectIsAdmin);
 
   const handleLogout = async () => {
     await dispatch(logoutUser())
@@ -56,7 +57,10 @@ function Header() {
             <div className={styles.userBlock}>
               <span className={styles.userEmail}>{user?.email}</span>
               <div className={styles.userActions}>
-                <NavLink to="/profile" className={styles.profileBtn}>
+                <NavLink
+                  to={isAdmin ? '/admin' : '/profile'}
+                  className={styles.profileBtn}
+                >
                   Мой профиль
                 </NavLink>
                 <button

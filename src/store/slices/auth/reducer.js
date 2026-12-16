@@ -40,7 +40,7 @@ const authReducer = (state = initialState, action) => {
       }
 
     case ME_FAILURE:
-      return { ...state, status: 'failed', user: null, isAuthenticated: false, error: null }
+      return { ...state, status: 'failed', user: null, isAuthenticated: false, error: null };
 
     case LOGOUT:
       return { ...initialState }

@@ -1,15 +1,26 @@
 // App.jsx
 import { Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import HomePage from './pages/HomePage';
-import Login from './pages/LoginPage';
-import Register from './pages/RegisterPage';
-import ParentsPage from './pages/ParentsPage/ParentsPage';
-import ArticlePage from './pages/ArticlePage/ArticlePage'; // добавили
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import HomePage from '@/pages/HomePage';
+import Login from '@/pages/LoginPage';
+import Register from '@/pages/RegisterPage';
+import ParentsPage from '@/pages/ParentsPage/ParentsPage';
+import ArticlePage from '@/pages/ArticlePage/ArticlePage';
 import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
-import { fetchMe } from './store/slices/auth';
+import { fetchMe } from '@/store/slices/auth';
+import ServicesPage from '@/pages/ServicesPage';
+import AdminPage from '@/pages/AdminPage';
+import AdminRoute from '@/components/AdminRoute';
+import styles from './App.module.css';
+
+// временные заглушки для ещё не готовых страниц
+const Placeholder = ({ title }) => (
+  <p style={{ textAlign: 'center', padding: '40px', color: '#888' }}>
+    {title} — в разработке
+  </p>
+);
 
 function App() {
   const dispatch = useDispatch();
@@ -19,17 +30,33 @@ function App() {
   }, [dispatch]);
 
   return (
-    <>
+    <div className={styles.app}>
       <Header />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/parents" element={<ParentsPage />} />
-        <Route path="/articles/:slug" element={<ArticlePage />} /> {/* добавили */}
-      </Routes>
+      <main className={styles.main}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/parents" element={<ParentsPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/articles/:slug" element={<ArticlePage />} />
+          <Route path="/profile" element={<Placeholder title="Личный кабинет" />} />
+          <Route path="/gallery" element={<Placeholder title="Галерея" />} />
+          <Route path="/about" element={<Placeholder title="Обо мне" />} />
+          <Route path="/reviews" element={<Placeholder title="Отзывы" />} />
+          <Route path="/contacts" element={<Placeholder title="Контакты" />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
+        </Routes>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

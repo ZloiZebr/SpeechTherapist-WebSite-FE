@@ -1,5 +1,6 @@
 /* Footer.module.css */
 .footer {
+  margin-top: 24px;
   padding: 16px 0 12px;
   background: url('../../assets/path-footer.jpg') center / cover no-repeat;
   border-radius: 32px 32px 0 0;
@@ -44,6 +45,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 8px;
+}
+
+/* Третья колонка: QR над ссылкой Max */
+.col:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 8px;
 }
 
@@ -111,13 +121,16 @@
 @media (max-width: 768px) {
   .columns {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
-}
 
-.col:nth-child(3) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 8px;
+  /* на мобильных все колонки по центру */
+  .col {
+    text-align: center;
+  }
+
+  .col p {
+    display: inline-block;
+    text-align: left;
+  }
 }
