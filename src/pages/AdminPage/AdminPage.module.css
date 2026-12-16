@@ -11,6 +11,7 @@
   color: #4a1933;
   text-align: center;
 }
+
 /* Контент слева, ассайд справа */
 .layout {
   display: flex;
@@ -21,13 +22,11 @@
 .content {
   flex: 1;
   min-width: 0;
-  /* margin-right больше не нужен — место уже оставлено в .page */
   background: #fff;
   border: 1px solid #8a2b60;
   border-radius: 12px;
   padding: 20px;
 }
-
 
 .placeholder {
   margin: 0;
@@ -37,12 +36,11 @@
   padding: 24px 0;
 }
 
-/* Ассайд — закреплён у правого края окна */
 /* Ассайд — закреплён у правого края окна, скруглённый, по высоте кнопок */
 .aside {
   position: fixed;
   top: 90px;            /* ниже шапки, подберите по высоте вашего Header */
-  right: 12px;          /* небольшой отступ от края, чтобы был виден скруглённый угол */
+  right: 12px;
   width: 240px;
   display: flex;
   flex-direction: column;
@@ -50,10 +48,9 @@
   padding: 12px;
   background: #fff;
   border: 1px solid #e3d0dd;
-  border-radius: 16px;  /* скругление всех углов */
+  border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
-
 
 .asideButton {
   background: #fff;
@@ -120,4 +117,54 @@
   .asideButton {
     flex: 1 1 auto;
   }
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .content {
+  background: var(--card);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .placeholder {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .aside {
+  background: var(--card);
+  border-color: var(--item-bg-hover);
+  box-shadow: var(--shadow);
+}
+
+[data-theme='dark'] .asideButton {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .asideButton:hover {
+  background: var(--item-bg);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .asideButtonActive {
+  background: var(--accent-dark);
+  color: #4a2040;
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .profileTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .profileRow {
+  color: var(--text);
+}
+
+[data-theme='dark'] .profileLabel {
+  color: var(--accent-dark);
 }

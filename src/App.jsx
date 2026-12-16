@@ -14,6 +14,7 @@ import ServicesPage from '@/pages/ServicesPage';
 import AdminPage from '@/pages/AdminPage';
 import AdminRoute from '@/components/AdminRoute';
 import styles from './App.module.css';
+import GalleryPage from '@/pages/GalleryPage';
 
 // временные заглушки для ещё не готовых страниц
 const Placeholder = ({ title }) => (
@@ -41,7 +42,7 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/articles/:slug" element={<ArticlePage />} />
           <Route path="/profile" element={<Placeholder title="Личный кабинет" />} />
-          <Route path="/gallery" element={<Placeholder title="Галерея" />} />
+          <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/about" element={<Placeholder title="Обо мне" />} />
           <Route path="/reviews" element={<Placeholder title="Отзывы" />} />
           <Route path="/contacts" element={<Placeholder title="Контакты" />} />

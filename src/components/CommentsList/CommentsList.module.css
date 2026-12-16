@@ -107,6 +107,7 @@
   background: rgba(138, 43, 96, 0.12);
   opacity: 1;
 }
+
 .count {
   font-size: 12px;
   color: #333;
@@ -118,4 +119,47 @@
   font-size: 12px;
   color: #999;
   font-style: italic;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .toggleButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+[data-theme='dark'] .toggleButton:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .item {
+  border-color: var(--accent-dark);
+  background: var(--card);
+}
+
+[data-theme='dark'] .pendingItem {
+  border-color: var(--text-light);
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .content,
+[data-theme='dark'] .count {
+  color: var(--text);
+}
+
+[data-theme='dark'] .author {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .date,
+[data-theme='dark'] .pending {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .reactions .reactionButton:hover {
+  background: var(--item-bg-hover);
 }

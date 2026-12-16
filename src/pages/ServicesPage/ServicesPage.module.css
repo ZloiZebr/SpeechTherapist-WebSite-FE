@@ -25,33 +25,35 @@
   border: 1px solid #8a2b60;
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
 }
 
 .table th {
-  background: #8a2b60;
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font-size: 14px;
   font-weight: 600;
   padding: 10px 12px;
-  text-align: left;
+  text-align: center;
+  vertical-align: middle;
 }
 
 .table td {
   padding: 12px;
   font-size: 14px;
-  color: #333;
-  border-top: 1px solid #e3d0dd;
-  vertical-align: top;
+  color: var(--text);
+  border-top: 1px solid var(--item-bg-hover);
+  text-align: center;
+  vertical-align: middle;
 }
 
 .table tbody tr:hover {
-  background: #faf3f7;
+  background: var(--item-bg);
 }
 
 .nameCell {
   font-weight: 600;
-  color: #4a1933;
+  color: var(--text);
   white-space: nowrap;
 }
 
@@ -75,8 +77,8 @@
 }
 
 .purchaseButton {
-  background: #8a2b60;
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font-size: 13px;
   padding: 6px 14px;
   border: none;
@@ -86,7 +88,7 @@
 }
 
 .purchaseButton:hover {
-  background: #6e224d;
+  background: var(--btn-bg-hover);
 }
 
 .purchaseButton:disabled {
@@ -101,7 +103,7 @@
 
 .authNote {
   font-size: 12px;
-  color: #999;
+  color: var(--text-light);
   font-style: italic;
 }
 
@@ -115,4 +117,19 @@
   color: #c62828;
   font-size: 14px;
   text-align: center;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .subtitle,
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .purchasedNote {
+  color: #4caf7d;
 }

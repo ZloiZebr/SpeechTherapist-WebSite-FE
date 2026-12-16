@@ -1,8 +1,9 @@
 .aside {
-  background: #f8f9fa;
-  border-right: 1px solid #e9ecef;
+  background: var(--card);
+  border-right: 1px solid var(--item-bg-hover);
   padding: 24px 16px;
   min-height: 100%;
+  border-radius: 12px;
 }
 
 .nav {
@@ -14,18 +15,20 @@
 .item {
   padding: 10px 14px;
   border-radius: 8px;
-  color: #495057;
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
+  transition: background 0.2s;
 }
 
 .item:hover {
-  background: #e9ecef;
+  background: var(--item-bg);
 }
 
 .itemActive {
-  background: #e7f1ff;
-  color: #0d6efd;
+  background: var(--item-bg-hover);
+  color: var(--accent-dark);
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {

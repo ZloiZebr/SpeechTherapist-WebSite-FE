@@ -1,7 +1,7 @@
 .card {
-  background: #fff;
+  background: var(--card);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   padding: 24px;
 }
 
@@ -11,17 +11,17 @@
   text-align: center;
   font-size: 24px;
   font-weight: 600;
-  color: #333;
-  margin: 0 0 12px; /* было 16px */
+  color: var(--text);
+  margin: 0 0 12px;
 }
 
 .titleText {
-  color: #8a2b60;
+  color: var(--accent-dark);
 }
 
 /* «Кратко о статье» — средний размер */
 .summary {
-  margin: 0 0 16px; /* было 20px */
+  margin: 0 0 16px;
   color: #555;
   font-size: 18px;
   line-height: 1.6;
@@ -34,14 +34,14 @@
 
 /* Текст статьи — самый мелкий из трёх */
 .content {
-  margin-bottom: 0; /* было 24px — теперь низ отделяет сама рамка */
+  margin-bottom: 0;
   font-size: 15px;
   line-height: 1.7;
   color: #333;
   white-space: pre-line;
 }
 
-/* Строка счётчиков: всё прижато влево */
+/* Строка счётчиков */
 .stats {
   display: flex;
   align-items: center;
@@ -104,8 +104,8 @@
 }
 
 .commentButton {
-  background: #8a2b60;
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font-size: 13px;
   padding: 6px 14px;
   border: none;
@@ -116,7 +116,7 @@
 }
 
 .commentButton:hover {
-  background: #6e224d;
+  background: var(--btn-bg-hover);
 }
 
 /* Форма — в стиле кнопки: светло-розовая подложка и скругления */
@@ -145,8 +145,8 @@
 }
 
 .sendButton {
-  background: #8a2b60;
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font-size: 13px;
   padding: 6px 14px;
   border: none;
@@ -157,7 +157,7 @@
 }
 
 .sendButton:hover {
-  background: #6e224d;
+  background: var(--btn-bg-hover);
 }
 
 .authNotice {
@@ -212,4 +212,104 @@
   border-radius: 12px;
   padding: 16px 20px;
   margin-bottom: 20px;
+}
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title,
+[data-theme='dark'] .label,
+[data-theme='dark'] .content,
+[data-theme='dark'] .likesCount,
+[data-theme='dark'] .viewsCount {
+  color: var(--text);
+}
+
+[data-theme='dark'] .titleText {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .summary,
+[data-theme='dark'] .authNotice {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .commentForm {
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .commentForm textarea {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .navButton {
+  background: var(--item-bg);
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .navButton:hover {
+  background: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .contentBlock {
+  border-color: var(--accent-dark);
+}
+
+.adminRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.editButton,
+.deleteButton {
+  width: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.editButton {
+  background: #8a2b60;
+  color: #fff;
+}
+
+.editButton:hover {
+  background: #6e224d;
+}
+
+.deleteButton {
+  background: #d94a4a;
+  color: #fff;
+}
+
+.deleteButton:hover {
+  background: #b83a3a;
+}
+
+[data-theme='dark'] .editButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+[data-theme='dark'] .editButton:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .deleteButton {
+  background: #e57373;
+  color: #3a1517;
+}
+
+[data-theme='dark'] .deleteButton:hover {
+  background: #d16a6a;
 }

@@ -1,8 +1,9 @@
 // src/pages/ArticlePage/ArticlePage.jsx
-import { useParams } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ArticleCard from '@/components/ArticleCard';
+import ArticleEditModal from '@/components/ArticleEditModal/ArticleEditModal';
 import Loading from '@/components/Loading';
 import FailMessage from '@/components/FailMessage';
 import { fetchArticle, fetchComments } from '@/store/slices/articles/thunks';
@@ -13,8 +14,11 @@ import styles from './ArticlePage.module.css';
 const ArticlePage = () => {
   const { slug } = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const status = useSelector(selectCurrentArticleStatus);
   const article = useSelector((state) => state.articles.currentArticle);
+
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     if (slug) {
@@ -34,7 +38,22 @@ const ArticlePage = () => {
 
   return (
     <div className={styles.page}>
-      <ArticleCard article={article} />
+      <ArticleCard
+        article={article}
+        onEdit={() => setIsEditing(true)}
+        onDeleted={() => navigate('/parents')}
+      />
+
+      {isEditing && (
+        <ArticleEditModal
+          slug={article.slug}
+          onClose={() => setIsEditing(false)}
+          onSaved={() => {
+            setIsEditing(false);
+            dispatch(fetchArticle(article.slug));
+          }}
+        />
+      )}
     </div>
   );
 };

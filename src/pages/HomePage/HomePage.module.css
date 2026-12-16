@@ -13,14 +13,14 @@
 
 .title {
   font-size: 2rem;
-  color: #8a2b60;
+  color: var(--accent-dark);
   margin: 0 0 14px;
 }
 
 .subtitle {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: #4a2040;
+  color: var(--text);
   margin: 0 0 24px;
 }
 
@@ -33,7 +33,7 @@
 .sectionTitle {
   text-align: center;
   font-size: 1.4rem;
-  color: #8a2b60;
+  color: var(--accent-dark);
   margin: 0 0 18px;
 }
 
@@ -50,21 +50,21 @@
 }
 
 .button {
-  background: #a8326e;
-  color: #fff;
+  background: var(--accent);
+  color: #4a2040;
 }
 
 .button:hover {
-  background: #8a2b60;
+  background: var(--accent-dark);
 }
 
 .buttonOutline {
-  border: 1px solid rgba(168, 50, 110, 0.5);
-  color: #8a2b60;
+  border: 1px solid var(--accent-dark);
+  color: var(--accent-dark);
 }
 
 .buttonOutline:hover {
-  background: rgba(168, 50, 110, 0.1);
+  background: var(--item-bg);
 }
 
 @media (max-width: 640px) {
@@ -80,7 +80,7 @@
   margin: 16px auto 32px;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow);
 }
 
 .layout {
@@ -93,22 +93,22 @@
 
 .sideLeft,
 .sideRight {
-  background: #fff;
+  background: var(--card);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow);
   text-align: center;
 }
 
 .asideTitle {
   margin-top: 0;
   font-size: 1.1rem;
-  color: #8a2b60;
+  color: var(--accent-dark);
   text-align: center;
 }
 
 .sideRight {
-  min-height: 200px; /* заглушка, чтобы пустая колонка не схлопнулась */
+  min-height: 200px;
 }
 
 @media (max-width: 900px) {
@@ -117,41 +117,40 @@
   }
 
   .sideLeft {
-    order: 2; /* на телефоне форма уедет под контент */
+    order: 2;
   }
 }
 
-/* Добавляем стили для компонента ArticlesList в HomePage.module.css */
-
+/* Список статей в правой колонке */
 .articlesList {
   width: 100%;
   padding: 20px;
-  background: #fff;
+  background: var(--card);
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow);
 }
 
 .articleItem {
   padding: 16px;
   border-radius: 10px;
-  background: #f8f8f8;
+  background: var(--item-bg);
   margin-bottom: 16px;
   transition: background 0.2s;
 }
 
 .articleItem:hover {
-  background: #f2f2f2;
+  background: var(--item-bg-hover);
 }
 
 .articleTitle {
   font-size: 1.1rem;
-  color: #8a2b60;
+  color: var(--accent-dark);
   margin: 0 0 8px;
 }
 
 .articleSummary {
   font-size: 0.9rem;
-  color: #4a2040;
+  color: var(--text);
   margin: 0 0 12px;
 }
 
@@ -159,7 +158,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-light);
   align-items: center;
 }
 

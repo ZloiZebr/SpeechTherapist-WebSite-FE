@@ -1,15 +1,15 @@
 /* ParentsPage.module.css */
 .container {
   padding: 20px;
-  background-color: #fff;
+  background-color: var(--card);
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow);
   margin: 20px;
 }
 
 .title {
   font-size: 2rem;
-  color: #8a2b60;
+  color: var(--accent-dark);
   text-align: center;
   margin-bottom: 24px;
 }

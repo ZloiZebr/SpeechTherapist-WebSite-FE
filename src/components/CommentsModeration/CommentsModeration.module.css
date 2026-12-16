@@ -53,6 +53,7 @@
   border: none;
   border-radius: 12px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .approveButton:hover {
@@ -67,6 +68,7 @@
   border: none;
   border-radius: 12px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .rejectButton:hover {
@@ -106,4 +108,55 @@
 
 .articleTitle:hover {
   text-decoration: underline;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .subtitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .item {
+  border-color: var(--text-light);
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .content {
+  color: var(--text);
+}
+
+[data-theme='dark'] .author {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .date,
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .approveButton {
+  background: #4caf7d;
+  color: #22331f;
+}
+
+[data-theme='dark'] .approveButton:hover {
+  background: #3d9c6c;
+}
+
+[data-theme='dark'] .rejectButton {
+  background: #e57373;
+  color: #3a1517;
+}
+
+[data-theme='dark'] .rejectButton:hover {
+  background: #d16a6a;
+}
+
+[data-theme='dark'] .articleGroup {
+  background: var(--item-bg);
+  border: 1px solid var(--accent-dark);
+}
+
+[data-theme='dark'] .articleTitle {
+  color: var(--accent-dark);
 }

@@ -2,16 +2,19 @@
 import styles from './ArticleCard.module.css';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectIsAuthenticated } from '@/store/slices/auth';
+import { selectIsAuthenticated, selectIsAdmin } from '@/store/slices/auth';
 import { likeArticle, unlikeArticle, addComment } from '@/store/slices/articles/thunks';
 import { Link } from 'react-router-dom';
 import CommentsList from '@/components/CommentsList';
+import { api } from '@/api/client';
 
-const ArticleCard = ({ article }) => {
+const ArticleCard = ({ article, onEdit, onDeleted }) => {
   const dispatch = useDispatch();
   const [isCommentOpen, setIsCommentOpen] = useState(false);
   const [commentText, setCommentText] = useState('');
   const isAuthenticated = useSelector(selectIsAuthenticated);
+  const isAdmin = useSelector(selectIsAdmin);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const isLiked = article.is_liked_by_me;
 
@@ -25,6 +28,21 @@ const ArticleCard = ({ article }) => {
       dispatch(addComment({ slug: article.slug, content: commentText }));
       setCommentText('');
       setIsCommentOpen(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!window.confirm(`Удалить статью «${article.title}»? Восстановить будет нельзя.`)) {
+      return;
+    }
+    setIsDeleting(true);
+    try {
+      await api.delete(`/articles/${article.slug}`);
+      onDeleted?.(article.slug);
+    } catch {
+      alert('Не удалось удалить статью');
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -59,6 +77,26 @@ const ArticleCard = ({ article }) => {
         <span className={styles.viewsCount}>{article.views_count ?? 0}</span>
       </div>
 
+      {isAdmin && (
+        <div className={styles.adminRow}>
+          <button
+            type="button"
+            className={styles.editButton}
+            onClick={() => onEdit?.(article.slug)}
+          >
+            Редактировать
+          </button>
+          <button
+            type="button"
+            className={styles.deleteButton}
+            disabled={isDeleting}
+            onClick={handleDelete}
+          >
+            {isDeleting ? 'Удаляю...' : 'Удалить'}
+          </button>
+        </div>
+      )}
+
       <div className={styles.commentSection}>
         <button
           type="button"
@@ -86,7 +124,7 @@ const ArticleCard = ({ article }) => {
             )}
           </div>
         )}
-        
+
       </div>
       <CommentsList slug={article.slug} />
       <div className={styles.navigation}>

@@ -29,7 +29,6 @@
   gap: 12px;
 }
 
-
 .input,
 .textarea {
   flex: 1;
@@ -97,4 +96,53 @@
   .row {
     flex-direction: column;
   }
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .subtitle {
+  color: var(--text);
+}
+
+[data-theme='dark'] .form {
+  border-color: var(--accent-dark);
+  background: var(--card);
+}
+
+[data-theme='dark'] .input,
+[data-theme='dark'] .textarea {
+  border-color: var(--item-bg-hover);
+  background: var(--card);
+  color: var(--text);
+}
+
+[data-theme='dark'] .input:focus,
+[data-theme='dark'] .textarea:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .input::placeholder,
+[data-theme='dark'] .textarea::placeholder {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .submit {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+[data-theme='dark'] .submit:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .ok {
+  color: #4caf7d;
+}
+
+[data-theme='dark'] .err {
+  color: #e57373;
 }

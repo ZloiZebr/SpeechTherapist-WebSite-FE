@@ -162,6 +162,7 @@
   opacity: 0.5;
   cursor: default;
 }
+
 .photoGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -230,4 +231,89 @@
 
 .deleteButton:hover {
   background: #b83a3a;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .tab,
+[data-theme='dark'] .subtab,
+[data-theme='dark'] .fileInput::file-selector-button {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .tab:hover {
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .tabActive,
+[data-theme='dark'] .subtabActive {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #4a2040;
+}
+
+[data-theme='dark'] .tabActive:hover,
+[data-theme='dark'] .subtabActive:hover {
+  background: var(--accent);
+}
+
+[data-theme='dark'] .subtab {
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .subtab:hover {
+  background: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .typeLabel,
+[data-theme='dark'] .mediaTitle {
+  color: var(--text);
+}
+
+[data-theme='dark'] .fileInput {
+  color: var(--text);
+}
+
+[data-theme='dark'] .fileInput::file-selector-button:hover {
+  background: var(--accent-dark);
+  color: #4a2040;
+}
+
+[data-theme='dark'] .titleInput {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .titleInput:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .uploadButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--btn-bg);
+}
+
+[data-theme='dark'] .uploadButton:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .mediaCard {
+  background: var(--card);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .mediaPreview {
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .deleteButton {
+  background: #e57373;
+  color: #3a1517;
+}
+
+[data-theme='dark'] .deleteButton:hover {
+  background: #d16a6a;
 }

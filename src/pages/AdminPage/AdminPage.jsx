@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { selectUser } from '@/store/slices/auth';
 import CommentsModeration from '@/components/CommentsModeration';
 import MediaAdmin from '@/components/Admin/MediaAdmin/MediaAdmin';
+import ArticleCreate from './ArticleCreate/ArticleCreate';
 
 // порядок кнопок в ассайде
 const SECTIONS = [
@@ -40,9 +41,7 @@ const AdminPage = () => {
           {activeSection === 'services' && (
             <p className={styles.placeholder}>Раздел «Управление услугами» — в разработке</p>
           )}
-          {activeSection === 'articles' && (
-            <p className={styles.placeholder}>Раздел «Создание статей» — в разработке</p>
-          )}
+          {activeSection === 'articles' && <ArticleCreate />}
           {activeSection === 'users' && (
             <p className={styles.placeholder}>Раздел «Управление пользователями» — в разработке</p>
           )}
