@@ -1,0 +1,121 @@
+.section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Кнопка — как «Оставить комментарий» */
+.toggleButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: fit-content;
+}
+
+.toggleButton:hover {
+  background: #6e224d;
+}
+
+.list {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 16px;
+}
+
+.note {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Контур вокруг комментария — как у статьи */
+.item {
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+/* Комментарий, ожидающий модерации — нейтральный пунктирный контур */
+.pendingItem {
+  border: 1px dashed #c9c9c9;
+  background: #fafafa;
+}
+
+/* 1. Текст комментария — заметный, но меньше основного текста статьи */
+.content {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  white-space: pre-line;
+}
+
+/* 2. Строка: автор слева, дата справа */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 2px;
+}
+
+.author {
+  font-size: 12px;
+  color: #8a2b60;
+}
+
+.date {
+  font-size: 11px;
+  color: #999;
+}
+
+/* 3. Реакции — только иконки и цифры */
+.reactions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Кружок вокруг иконки при наведении — размером ровно с иконку */
+.reactions .reactionButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  width: 26px;      /* жёсткий размер = иконка + маленький отступ */
+  height: 26px;
+  padding: 0;
+  flex: 0 0 auto;   /* запрещаем flex-контейнеру растягивать кнопку */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+  opacity: 0.7;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.reactions .reactionButton:hover {
+  background: rgba(138, 43, 96, 0.12);
+  opacity: 1;
+}
+.count {
+  font-size: 12px;
+  color: #333;
+  min-width: 14px;
+}
+
+.pending {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}

@@ -1,3 +1,4 @@
+// App.jsx
 import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -5,8 +6,9 @@ import HomePage from './pages/HomePage';
 import Login from './pages/LoginPage';
 import Register from './pages/RegisterPage';
 import ParentsPage from './pages/ParentsPage/ParentsPage';
-import { useDispatch } from 'react-redux'; // только useDispatch из react-redux
-import { useEffect } from 'react'; // useEffect импортируем из React
+import ArticlePage from './pages/ArticlePage/ArticlePage'; // добавили
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
 import { fetchMe } from './store/slices/auth';
 
 function App() {
@@ -24,6 +26,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/parents" element={<ParentsPage />} />
+        <Route path="/articles/:slug" element={<ArticlePage />} /> {/* добавили */}
       </Routes>
       <Footer />
     </>

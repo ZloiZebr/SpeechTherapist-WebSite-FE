@@ -1,0 +1,17 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 20px;
+}
+
+.title {
+  color: #e74c3c;
+  margin: 0 0 10px;
+}
+
+.message {
+  color: #666;
+}

@@ -1,0 +1,215 @@
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+/* Заголовок — по центру во всю ширину */
+.title {
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 12px; /* было 16px */
+}
+
+.titleText {
+  color: #8a2b60;
+}
+
+/* «Кратко о статье» — средний размер */
+.summary {
+  margin: 0 0 16px; /* было 20px */
+  color: #555;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Текст статьи — самый мелкий из трёх */
+.content {
+  margin-bottom: 0; /* было 24px — теперь низ отделяет сама рамка */
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
+  white-space: pre-line;
+}
+
+/* Строка счётчиков: всё прижато влево */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+/* Сердечко — голая иконка, без рамки, фона и эффектов наведения */
+.likeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.likeButton,
+.likeButton:hover,
+.likeButton:focus,
+.likeButton:active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  scale: none !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+
+.likesCount {
+  font-size: 15px;
+  color: #333;
+}
+
+.viewsIcon {
+  font-size: 17px;
+}
+
+.viewsCount {
+  font-size: 15px;
+  color: #333;
+}
+
+/* Блок комментария */
+.commentSection {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.commentButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: fit-content;
+}
+
+.commentButton:hover {
+  background: #6e224d;
+}
+
+/* Форма — в стиле кнопки: светло-розовая подложка и скругления */
+.commentForm {
+  margin-top: 12px;
+  padding: 14px;
+  background: #f1e4ec;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+}
+
+.commentForm textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+  background: #fff;
+  resize: vertical;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.sendButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: fit-content;
+}
+
+.sendButton:hover {
+  background: #6e224d;
+}
+
+.authNotice {
+  color: #666;
+  margin: 4px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Навигация под комментариями */
+.navigation {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.navButton {
+  display: inline-block;
+  background: #f1e4ec;
+  color: #8a2b60;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.navButton:hover {
+  background: #e3d0dd;
+}
+
+@media (max-width: 576px) {
+  .card {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .summary {
+    font-size: 16px;
+  }
+
+  .content {
+    font-size: 14px;
+  }
+}
+
+.contentBlock {
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}

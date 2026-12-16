@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { selectArticles, selectArticlesStatus } from '@/store/slices/articles';
 
 const ArticlesList = () => {
-  const { articles = [] } = useSelector(selectArticles) || {}; // Добавляем значение по умолчанию
+  const articles = useSelector(selectArticles) || [];
   const status = useSelector(selectArticlesStatus);
 
   if (status === 'loading') return <div className={styles.loading}>Загрузка...</div>;
