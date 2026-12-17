@@ -120,6 +120,26 @@
   color: #999;
   font-style: italic;
 }
+/* Комментарий, удалённый модератором */
+.deletedItem {
+  border: 1px solid rgba(217, 74, 74, 0.5);
+  background: #fdf5f5;
+}
+
+.deletedBlock {
+  padding: 10px 14px;
+  border: 1px dashed rgba(217, 74, 74, 0.6);
+  border-radius: 10px;
+  background: rgba(217, 74, 74, 0.06);
+  font-size: 14px;
+  color: #b23a4e;
+}
+
+.deletedReason {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #8a2b60;
+}
 
 /* ───── Тёмная тема ───── */
 
@@ -162,4 +182,19 @@
 
 [data-theme='dark'] .reactions .reactionButton:hover {
   background: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .deletedItem {
+  border-color: rgba(229, 115, 115, 0.5);
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .deletedBlock {
+  border-color: rgba(229, 115, 115, 0.6);
+  background: rgba(229, 115, 115, 0.08);
+  color: #e57373;
+}
+
+[data-theme='dark'] .deletedReason {
+  color: var(--accent-dark);
 }

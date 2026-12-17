@@ -2,10 +2,12 @@ import styles from './CommentsModeration.module.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '@/api/client';
+import RejectReasonModal from '@/components/RejectReasonModal/RejectReasonModal';
 
 const CommentsModeration = () => {
   const [comments, setComments] = useState([]);
   const [status, setStatus] = useState('idle');
+  const [rejectId, setRejectId] = useState(null);
 
   const loadPending = async () => {
     try {
@@ -49,12 +51,16 @@ const CommentsModeration = () => {
     }
   };
 
-  const handleReject = async (commentId) => {
+  // вызывается из модалки с указанной причиной
+  const handleReject = async (reason) => {
     try {
-      await api.delete(`/comments/${commentId}`);
-      setComments((prev) => prev.filter((c) => c.id !== commentId));
+      await api.delete(`/comments/${rejectId}`, {
+        data: { reason },
+      });
+      setComments((prev) => prev.filter((c) => c.id !== rejectId));
+      setRejectId(null);
     } catch {
-      setStatus('failed');
+      alert('Не удалось удалить комментарий');
     }
   };
 
@@ -110,7 +116,7 @@ const CommentsModeration = () => {
                   <button
                     type="button"
                     className={styles.rejectButton}
-                    onClick={() => handleReject(comment.id)}
+                    onClick={() => setRejectId(comment.id)}
                   >
                     Отклонить
                   </button>
@@ -119,6 +125,14 @@ const CommentsModeration = () => {
             ))}
           </div>
         ))}
+
+      {rejectId !== null && (
+        <RejectReasonModal
+          title="Удаление комментария"
+          onConfirm={handleReject}
+          onClose={() => setRejectId(null)}
+        />
+      )}
     </div>
   );
 };
