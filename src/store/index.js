@@ -6,6 +6,8 @@ import articlesReducer from '@/store/slices/articles'
 import { mediaReducer } from '@/store/slices/media'
 import services from '@/store/slices/services'
 import { profileReducer } from '@/store/slices/profile';
+import { workingDaysReducer } from '@/store/slices/workingDays';
+import { bookingReducer } from '@/store/slices/booking';
 
 export default configureStore({
   reducer: {
@@ -14,6 +16,8 @@ export default configureStore({
     media: mediaReducer,
     articles: articlesReducer,
     profile: profileReducer,
+    workingDays: workingDaysReducer,
+    booking: bookingReducer,
     services,
   },
 })

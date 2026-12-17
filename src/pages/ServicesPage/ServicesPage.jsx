@@ -1,6 +1,8 @@
+// src/pages/ServicesPage/ServicesPage.jsx
 import styles from './ServicesPage.module.css';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import {
   fetchServices,
   purchaseService,
@@ -24,6 +26,7 @@ const formatDuration = (minutes) => {
 
 const ServicesPage = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const services = useSelector(selectServices);
   const status = useSelector(selectServicesStatus);
   const error = useSelector(selectServicesError);
@@ -84,7 +87,16 @@ const ServicesPage = () => {
                   <td className={styles.actionCell}>
                     {isAuthenticated ? (
                       isPurchased ? (
-                        <span className={styles.purchasedNote}>Услуга оформлена ✓</span>
+                        <div className={styles.purchasedBlock}>
+                          <span className={styles.purchasedNote}>Услуга оформлена ✓</span>
+                          <button
+                            type="button"
+                            className={styles.linkButton}
+                            onClick={() => navigate('/my-services')}
+                          >
+                            Мои услуги
+                          </button>
+                        </div>
                       ) : (
                         <button
                           type="button"

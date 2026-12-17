@@ -1,3 +1,4 @@
+// src/store/slices/auth/reducer.js
 import {
   LOGIN_REQUEST, LOGIN_SUCCESS, LOGIN_FAILURE,
   REGISTER_REQUEST, REGISTER_SUCCESS, REGISTER_FAILURE,
@@ -45,7 +46,7 @@ const authReducer = (state = initialState, action) => {
     case LOGOUT:
       return { ...initialState }
 
-      case 'auth/login/pending':
+    case 'auth/login/pending':
       return { ...state, status: 'loading', error: null }
 
     case 'auth/login/fulfilled': {
@@ -71,7 +72,7 @@ const authReducer = (state = initialState, action) => {
 
     case 'auth/logout/fulfilled':
       return { ...initialState }
-    
+
     case 'auth/fetchMe/pending':
       return { ...state, status: 'loading', error: null }
 
@@ -87,10 +88,17 @@ const authReducer = (state = initialState, action) => {
     case 'auth/fetchMe/rejected':
       return { ...state, status: 'idle', isAuthenticated: false, error: null }
 
+    // Обновление профиля из слайса profile: thunk возвращает полный UserResponse
+    // (id, email, name, surname, is_active, role) — мержим в текущего пользователя
+    case 'profile/updateProfile/fulfilled':
+      return {
+        ...state,
+        user: { ...state.user, ...action.payload },
+      }
+
     default:
       return state
   }
 }
 
-    
 export default authReducer

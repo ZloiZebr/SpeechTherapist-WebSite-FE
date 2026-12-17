@@ -35,6 +35,10 @@ const profileSlice = createSlice({
     clearChildActionError(state) {
       state.childActionError = null;
     },
+    resetProfileState(state) {
+      state.profileStatus = 'idle';
+      state.profileError = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -105,6 +109,6 @@ const profileSlice = createSlice({
   },
 });
 
-export const { resetPasswordState, clearChildActionError } = profileSlice.actions;
+export const { resetPasswordState, clearChildActionError, resetProfileState } = profileSlice.actions;
 
 export default profileSlice.reducer;

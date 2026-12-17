@@ -1,4 +1,3 @@
-// src/store/slices/profile/index.js
-export { default as profileReducer, resetPasswordState, clearChildActionError } from './reducer';
+export { default as profileReducer, resetPasswordState, clearChildActionError, resetProfileState } from './reducer';
 export * from './thunks';
 export * from './selectors';

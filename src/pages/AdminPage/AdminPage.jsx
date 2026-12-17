@@ -5,11 +5,13 @@ import { selectUser } from '@/store/slices/auth';
 import CommentsModeration from '@/components/CommentsModeration';
 import MediaAdmin from '@/components/Admin/MediaAdmin/MediaAdmin';
 import ArticleCreate from './ArticleCreate/ArticleCreate';
+import AdminWorkingDays from '@/components/AdminWorkingDays';
 
 // порядок кнопок в ассайде
 const SECTIONS = [
   { id: 'questions', label: 'Вопросы пользователей' },
   { id: 'booking', label: 'Бронирование' },
+  { id: 'workingDays', label: 'Управление рабочими днями' },
   { id: 'moderation', label: 'Модерация' },
   { id: 'media', label: 'Добавление медиа' },
   { id: 'services', label: 'Управление услугами' },
@@ -36,6 +38,7 @@ const AdminPage = () => {
           {activeSection === 'booking' && (
             <p className={styles.placeholder}>Раздел «Бронирование» — в разработке</p>
           )}
+          {activeSection === 'workingDays' && <AdminWorkingDays />}
           {activeSection === 'moderation' && <CommentsModeration />}
           {activeSection === 'media' && <MediaAdmin />}
           {activeSection === 'services' && (

@@ -73,7 +73,23 @@
 
 .actionCell {
   text-align: center;
-  white-space: nowrap;
+}
+
+.linkButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 12px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.linkButton:hover {
+  background: var(--btn-bg-hover);
 }
 
 .purchaseButton {
@@ -132,4 +148,8 @@
 
 [data-theme='dark'] .purchasedNote {
   color: #4caf7d;
+}
+
+[data-theme='dark'] .linkButton {
+  color: var(--accent-dark);
 }

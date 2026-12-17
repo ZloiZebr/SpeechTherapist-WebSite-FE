@@ -1,8 +1,12 @@
-// src/components/ProfileData/ProfileForm.jsx
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUser } from '@/store/slices/auth';
-import { updateProfile, selectProfileStatus, selectProfileError } from '@/store/slices/profile';
+import {
+  updateProfile,
+  resetProfileState,
+  selectProfileStatus,
+  selectProfileError,
+} from '@/store/slices/profile';
 import styles from './ProfileData.module.css';
 
 const ProfileForm = () => {
@@ -19,12 +23,19 @@ const ProfileForm = () => {
     setSurname(user?.surname ?? '');
   }, [user]);
 
+  // при уходе с вкладки «Мои данные» возвращаем статус в idle,
+  // чтобы сообщение «Изменения сохранены» не встречало нас при возвращении
+  useEffect(() => {
+    return () => {
+      dispatch(resetProfileState());
+    };
+  }, [dispatch]);
+
   const handleSubmit = () => {
     if (!name.trim() || !surname.trim()) return;
     dispatch(updateProfile({ name: name.trim(), surname: surname.trim() }));
-    // если в auth-слайсе есть экшен обновления пользователя — диспатчьте его здесь,
-    // чтобы имя сразу обновилось в других частях интерфейса
   };
+
 
   return (
     <div className={styles.form}>

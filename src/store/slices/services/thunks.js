@@ -20,11 +20,12 @@ export const fetchServices = createAsyncThunk(
 // ---------- Получение услуги текущим пользователем ----------
 export const purchaseService = createAsyncThunk(
   'services/purchaseService',
-  async ({ userId, serviceId }, { rejectWithValue }) => {
+  async ({ userId, serviceId, date }, { rejectWithValue }) => {
     try {
       const response = await api.post('/services/user', {
         user_id: userId,
         service_id: serviceId,
+        date,
       });
       return response.data;
     } catch (err) {

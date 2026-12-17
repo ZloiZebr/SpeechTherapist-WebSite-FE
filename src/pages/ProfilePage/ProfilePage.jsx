@@ -1,18 +1,19 @@
 // src/pages/ProfilePage/ProfilePage.jsx
 import styles from './ProfilePage.module.css';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import ProfileData from '@/components/ProfileData';
 
 // порядок кнопок в ассайде
 const SECTIONS = [
   { id: 'profile', label: 'Мои данные' },
-  { id: 'services', label: 'Мои услуги' },
   { id: 'booking', label: 'Забронировать' },
   { id: 'history', label: 'История' },
 ];
 
 const ProfilePage = () => {
   const [activeSection, setActiveSection] = useState('profile');
+  const navigate = useNavigate();
 
   return (
     <div className={styles.page}>
@@ -22,9 +23,6 @@ const ProfilePage = () => {
         {/* Контент слева */}
         <main className={styles.content}>
           {activeSection === 'profile' && <ProfileData />}
-          {activeSection === 'services' && (
-            <p className={styles.placeholder}>Раздел «Мои услуги» — в разработке</p>
-          )}
           {activeSection === 'booking' && (
             <p className={styles.placeholder}>Раздел «Забронировать» — в разработке</p>
           )}
@@ -45,6 +43,14 @@ const ProfilePage = () => {
               {section.label}
             </button>
           ))}
+          {/* Отдельная кнопка-ссылка: ведёт на страницу «Мои услуги» */}
+          <button
+            type="button"
+            className={styles.asideButton}
+            onClick={() => navigate('/my-services')}
+          >
+            Мои услуги
+          </button>
         </aside>
       </div>
     </div>
