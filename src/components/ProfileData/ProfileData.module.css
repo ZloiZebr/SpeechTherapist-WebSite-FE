@@ -1,0 +1,264 @@
+/* src/components/ProfileData/ProfileData.module.css */
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.title,
+.subtitle {
+  margin: 0 0 14px;
+  color: #4a1933;
+}
+
+.title {
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  margin-top: 28px;
+  font-size: 1.1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a2b60;
+}
+
+.input {
+  padding: 8px 12px;
+  border: 1px solid rgba(138, 43, 96, 0.35);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8a2b60;
+}
+
+.input:disabled {
+  background: #f5f0f3;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.actions {
+  margin-top: 4px;
+}
+
+.primaryButton {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: #6e224d;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondaryButton,
+.dangerButton {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.secondaryButton {
+  border: 1px solid rgba(138, 43, 96, 0.4);
+  color: #8a2b60;
+}
+
+.secondaryButton:hover {
+  background: rgba(138, 43, 96, 0.1);
+}
+
+.dangerButton {
+  border: 1px solid rgba(217, 74, 74, 0.5);
+  color: #b23a4e;
+}
+
+.dangerButton:hover {
+  background: rgba(217, 74, 74, 0.1);
+}
+
+.okMessage {
+  margin: 0;
+  font-size: 13px;
+  color: #2e7d43;
+}
+
+.errorMessage {
+  margin: 0;
+  font-size: 13px;
+  color: #b23a4e;
+}
+
+.note {
+  font-size: 14px;
+  color: #666;
+}
+
+.childList {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.childItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(138, 43, 96, 0.2);
+  border-radius: 10px;
+}
+
+.childInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.childName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.childMeta {
+  font-size: 12px;
+  color: #999;
+}
+
+.childActions {
+  display: flex;
+  gap: 8px;
+}
+
+.childForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+}
+
+@media (max-width: 560px) {
+  .childItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .childActions {
+    justify-content: flex-end;
+  }
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title,
+[data-theme='dark'] .subtitle,
+[data-theme='dark'] .label {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .input {
+  background: var(--item-bg);
+  border-color: var(--item-bg-hover);
+  color: var(--text);
+}
+
+[data-theme='dark'] .input:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .input:disabled {
+  background: var(--item-bg);
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .primaryButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+[data-theme='dark'] .primaryButton:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .secondaryButton {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .secondaryButton:hover {
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .dangerButton {
+  border-color: rgba(229, 115, 115, 0.5);
+  color: #e57373;
+}
+
+[data-theme='dark'] .dangerButton:hover {
+  background: rgba(229, 115, 115, 0.1);
+}
+
+[data-theme='dark'] .okMessage {
+  color: #7cb87c;
+}
+
+[data-theme='dark'] .errorMessage {
+  color: #e57373;
+}
+
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .childItem {
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .childName {
+  color: var(--text);
+}
+
+[data-theme='dark'] .childMeta {
+  color: var(--text-light);
+}
+    
