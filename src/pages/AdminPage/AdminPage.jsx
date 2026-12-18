@@ -8,19 +8,24 @@ import ArticleCreate from './ArticleCreate/ArticleCreate';
 import AdminWorkingDays from '@/components/AdminWorkingDays';
 import AdminServices from '@/components/Admin/AdminServices';
 import AdminBookings from '@/components/AdminBookings';
+import AdminFeedback from '@/components/AdminFeedback';
+import AdminUsers from '@/components/AdminUsers/AdminUsers';
+import ProfileData from '@/components/ProfileData'
+import AdminSchedule from '@/components/AdminSchedule';
 
 
 // порядок кнопок в ассайде
 const SECTIONS = [
   { id: 'questions', label: 'Вопросы пользователей' },
+  { id: 'moderation', label: 'Модерация' },
   { id: 'booking', label: 'Бронирование' },
   { id: 'workingDays', label: 'Управление рабочими днями' },
-  { id: 'moderation', label: 'Модерация' },
   { id: 'media', label: 'Добавление медиа' },
   { id: 'services', label: 'Управление услугами' },
   { id: 'articles', label: 'Создание статей' },
   { id: 'users', label: 'Управление пользователями' },
   { id: 'stats', label: 'Статистика' },
+  { id: 'shedule', label: 'Мое расписание' },
   { id: 'profile', label: 'Мои данные' },
 ];
 
@@ -35,35 +40,19 @@ const AdminPage = () => {
       <div className={styles.layout}>
         {/* Контент слева */}
         <main className={styles.content}>
-          {activeSection === 'questions' && (
-            <p className={styles.placeholder}>Раздел «Вопросы пользователей» — в разработке</p>
-          )}
+          {activeSection === 'questions' && <AdminFeedback />}
           {activeSection === 'booking' && <AdminBookings />}
           {activeSection === 'workingDays' && <AdminWorkingDays />}
           {activeSection === 'moderation' && <CommentsModeration />}
           {activeSection === 'media' && <MediaAdmin />}
           {activeSection === 'services' && <AdminServices />}
           {activeSection === 'articles' && <ArticleCreate />}
-          {activeSection === 'users' && (
-            <p className={styles.placeholder}>Раздел «Управление пользователями» — в разработке</p>
-          )}
+          {activeSection === 'users' && <AdminUsers />}
           {activeSection === 'stats' && (
             <p className={styles.placeholder}>Раздел «Статистика» — в разработке</p>
           )}
-          {activeSection === 'profile' && (
-            <div className={styles.profileBlock}>
-              <h2 className={styles.profileTitle}>Мои данные</h2>
-              <p className={styles.profileRow}>
-                <span className={styles.profileLabel}>Имя:</span> {user?.name}
-              </p>
-              <p className={styles.profileRow}>
-                <span className={styles.profileLabel}>Фамилия:</span> {user?.surname}
-              </p>
-              <p className={styles.profileRow}>
-                <span className={styles.profileLabel}>Email:</span> {user?.email}
-              </p>
-            </div>
-          )}
+          {activeSection === 'shedule' && <AdminSchedule />}
+          {activeSection === 'profile' && <ProfileData />}
         </main>
 
         {/* Ассайд с навигацией справа */}

@@ -8,6 +8,8 @@ import services from '@/store/slices/services'
 import { profileReducer } from '@/store/slices/profile';
 import { workingDaysReducer } from '@/store/slices/workingDays';
 import { bookingReducer } from '@/store/slices/booking';
+import feedbackAdminReducer from '@/store/slices/feedbackAdmin';
+import adminUsersReducer from '@/store/slices/adminUsers';
 
 export default configureStore({
   reducer: {
@@ -18,6 +20,8 @@ export default configureStore({
     profile: profileReducer,
     workingDays: workingDaysReducer,
     booking: bookingReducer,
+    feedbackAdmin: feedbackAdminReducer,
+    adminUsers: adminUsersReducer,
     services,
   },
 })

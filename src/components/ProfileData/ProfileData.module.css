@@ -1,13 +1,17 @@
 /* src/components/ProfileData/ProfileData.module.css */
 .section {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  max-width: 420px;   /* совпадает с .form и .childForm */
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .title,
 .subtitle {
   margin: 0 0 14px;
   color: #4a1933;
+  text-align: center;
 }
 
 .title {
@@ -170,11 +174,11 @@
   gap: 8px;
 }
 
+.form,
 .childForm {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 420px;
+  gap: 12px;
 }
 
 @media (max-width: 560px) {

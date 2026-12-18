@@ -1,0 +1,357 @@
+/* src/components/AdminFeedback/AdminFeedback.module.css */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.title {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+/* ── фильтры ── */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filterButton {
+  padding: 8px 16px;
+  border: 1px solid #d9a8c4;
+  border-radius: 12px;
+  background: #fff;
+  color: #8a2b60;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filterButton:hover {
+  background: #8a2b60;
+  border-color: #8a2b60;
+  color: #fff;
+}
+
+.filterActive {
+  background: #8a2b60;
+  border-color: #8a2b60;
+  color: #fff;
+}
+
+.filterActive:hover {
+  background: #8a2b60;
+  color: #fff;
+}
+
+/* ── карточка вопроса ── */
+.card {
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cardAuthor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardAuthor strong {
+  color: var(--text);
+}
+
+.cardMeta {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badgePending {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.badgeAnswered {
+  background: #d9f2e0;
+  color: #1d6b3a;
+}
+
+.cardDate {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.question {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ── блок ответа ── */
+.answerBlock {
+  background: var(--item-bg);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.answerTitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.answerText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ── редактор ответа ── */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editorTextarea {
+  resize: vertical;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #e3d0dd;
+  background: #fff;
+  color: #4a1933;
+  font: inherit;
+  font-size: 14px;
+}
+
+.editorTextarea:focus {
+  outline: none;
+  border-color: #8a2b60;
+}
+
+.resendLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.editorActions,
+.cardActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primaryButton {
+  padding: 8px 16px;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  background: #8a2b60;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: #6b1f4a;
+  border-color: #6b1f4a;
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghostButton {
+  padding: 8px 16px;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+  background: #fff;
+  color: #6b5563;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ghostButton:hover {
+  background: #faf3f7;
+  border-color: #8a2b60;
+}
+
+.deleteButton {
+  padding: 8px 16px;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  background: #fff;
+  color: #c62828;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.deleteButton:hover {
+  background: #ffcdd2;
+  border-color: #e57373;
+  color: #b71c1c;
+}
+
+.sentNote {
+  color: #1d6b3a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.note,
+.noteError {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.note {
+  color: var(--text-light);
+}
+
+.noteError {
+  color: #c62828;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .filterButton {
+  background: var(--card);
+  color: #e3a8cd;
+  border-color: #5a3a4e;
+}
+
+[data-theme='dark'] .filterButton:hover {
+  background: var(--item-bg);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+
+[data-theme='dark'] .filterActive {
+  background: #c9a3bd;
+  border-color: #c9a3bd;
+  color: #3a1230;
+}
+
+[data-theme='dark'] .filterActive:hover {
+  background: #c9a3bd;
+  color: #3a1230;
+}
+
+[data-theme='dark'] .card {
+  background: var(--card);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .badgePending {
+  background: #4a3f14;
+  color: #f0d96b;
+}
+
+[data-theme='dark'] .badgeAnswered {
+  background: #2c4433;
+  color: #81c784;
+}
+
+[data-theme='dark'] .editorTextarea {
+  background: var(--item-bg);
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .editorTextarea:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .primaryButton {
+  background: #c9a3bd;
+  border-color: #c9a3bd;
+  color: #3a1230;
+}
+
+[data-theme='dark'] .primaryButton:hover {
+  background: #e3a8cd;
+  border-color: #e3a8cd;
+}
+
+[data-theme='dark'] .ghostButton {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .ghostButton:hover {
+  background: var(--item-bg);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .deleteButton {
+  background: var(--card);
+  color: #ef9a9a;
+  border-color: #6b4a4a;
+}
+
+[data-theme='dark'] .deleteButton:hover {
+  background: #ffcdd2;
+  border-color: #ffcdd2;
+  color: #b71c1c;
+}
+
+[data-theme='dark'] .sentNote {
+  color: #81c784;
+}
+
+[data-theme='dark'] .noteError {
+  color: #e57373;
+}

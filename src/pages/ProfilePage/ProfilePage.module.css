@@ -22,6 +22,8 @@
 .content {
   flex: 1;
   min-width: 0;
+  max-width: 480px;   /* ширина карточки профиля, подберите по вкусу */
+  margin: 0 auto;     /* центрирует карточку в свободной от ассайда зоне */
   background: #fff;
   border: 1px solid #8a2b60;
   border-radius: 12px;

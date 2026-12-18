@@ -58,32 +58,62 @@ const STATUS_LABELS = {
   confirmed: 'Подтверждено',
 };
 
-const SLOT_STEP_MIN = 30; // шаг сетки слотов
+const SLOT_STEP_MIN = 10; // шаг свободных слотов
 
-// слоты рабочего дня: свободные и занятые (по активным броням этой даты)
+/*
+  Сетка дня: свободное время нарезается по 10 минут,
+  занятые брони — цельные блоки «занятие + перерыв».
+  Перерыв не добавляется, если занятие заканчивается ровно в конце
+  рабочего дня (последний слот без перерыва — как на бэкенде).
+  Возвращает сегменты: { time, start, end, busyBooking, isBreakTail }.
+*/
 const buildSlots = (dateKey, workingDay, dayBookings) => {
   if (!dateKey) return [];
   if (workingDay && workingDay.is_working === false) return [];
 
   const start = minutesFromTime(workingDay?.start_time || '09:00');
   const end = minutesFromTime(workingDay?.end_time || '18:00');
+  const breakMin = Number(workingDay?.break_minutes || 0);
 
-  const slots = [];
-  for (let t = start; t + SLOT_STEP_MIN <= end; t += SLOT_STEP_MIN) {
-    const slotStart = t;
-    const slotEnd = t + SLOT_STEP_MIN;
+  // интервалы занятости: занятие + перерыв после, но не дальше конца дня
+  const intervals = dayBookings.map((b) => {
+    const d = new Date(b.scheduled_at);
+    const lessonStart = d.getHours() * 60 + d.getMinutes();
+    const lessonEnd = lessonStart + Number(b.duration_minutes || 60);
+    return {
+      booking: b,
+      start: lessonStart,
+      end: Math.min(lessonEnd + breakMin, end),
+      lessonEnd,
+    };
+  });
 
-    // бронь занимает слот, если пересекается с ним по времени
-    const busyBooking = dayBookings.find((b) => {
-      const d = new Date(b.scheduled_at);
-      const bStart = d.getHours() * 60 + d.getMinutes();
-      const bEnd = bStart + Number(b.duration_minutes || 60);
-      return bStart < slotEnd && bEnd > slotStart;
-    });
-
-    slots.push({ time: timeFromMinutes(t), busyBooking });
+  const segments = [];
+  let t = start;
+  while (t < end) {
+    const iv = intervals.find((i) => i.start < t + SLOT_STEP_MIN && i.end > t);
+    if (iv) {
+      // один цельный сегмент: занятие (+ перерыв), обрезанный днём
+      segments.push({
+        time: timeFromMinutes(iv.start),
+        start: iv.start,
+        end: iv.end,
+        busyBooking: iv.booking,
+        // «хвост» — это перерыв, если он остался после конца занятия
+        isBreakTail: iv.end > iv.lessonEnd,
+      });
+      t = iv.end;
+    } else {
+      segments.push({
+        time: timeFromMinutes(t),
+        start: t,
+        end: t + SLOT_STEP_MIN,
+        busyBooking: null,
+      });
+      t += SLOT_STEP_MIN;
+    }
   }
-  return slots;
+  return segments;
 };
 
 const AdminBookings = () => {
@@ -96,6 +126,10 @@ const AdminBookings = () => {
 
   const [selectedId, setSelectedId] = useState(null);
   const [chosenDate, setChosenDate] = useState(''); // yyyy-mm-dd
+
+  // { title, message, confirmLabel, inputLabel?, inputValue, onConfirm(inputValue) }
+  const [confirm, setConfirm] = useState(null);
+  const [actionError, setActionError] = useState(null);
 
   useEffect(() => {
     dispatch(fetchAdminBookings());
@@ -153,6 +187,61 @@ const AdminBookings = () => {
 
   const refetch = () => dispatch(fetchAdminBookings());
 
+  // ── Модальное окно подтверждения ──
+
+  const askConfirm = (title, message, confirmLabel, onConfirm) => {
+    setActionError(null);
+    setConfirm({ title, message, confirmLabel, onConfirm });
+  };
+
+  const askWithReason = (title, message, confirmLabel, onConfirm) => {
+    setActionError(null);
+    setConfirm({
+      title,
+      message,
+      confirmLabel,
+      inputLabel: 'Причина (пометка):',
+      inputValue: '',
+      onConfirm,
+    });
+  };
+
+  const handleConfirmAction = async () => {
+    try {
+      await confirm.onConfirm(confirm.inputValue);
+      setConfirm(null);
+    } catch (e) {
+      setActionError(e.message || 'Произошла ошибка');
+    }
+  };
+
+  // ── Действия с заявками ──
+
+  const handleConfirmBooking = (booking) =>
+    askConfirm(
+      'Подтверждение брони',
+      `Подтвердить бронь ${booking.user_name || 'пользователя'} на ${formatDateTime(booking.scheduled_at)}?`,
+      'Подтвердить',
+      async () => {
+        await dispatch(confirmBooking(booking.id)).unwrap();
+        refetch();
+      },
+    );
+
+  const handleCancel = (booking) =>
+    askWithReason(
+      'Отмена брони',
+      `Отменить бронь ${booking.user_name || 'пользователя'} на ${formatDateTime(booking.scheduled_at)}?`,
+      'Отменить бронь',
+      async (reason) => {
+        if (!reason.trim()) {
+          throw new Error('Укажите причину отмены');
+        }
+        await dispatch(cancelBookingAdmin({ bookingId: booking.id, reason })).unwrap();
+        refetch();
+      },
+    );
+
   const handleSelect = (booking) => {
     if (selectedId === booking.id) {
       setSelectedId(null);
@@ -163,69 +252,54 @@ const AdminBookings = () => {
     setChosenDate(dateKeyOf(booking.scheduled_at));
   };
 
-  const handleConfirm = (booking) => {
-    if (
-      window.confirm(
-        `Подтвердить бронь ${booking.user_name || 'пользователя'} на ${formatDateTime(
-          booking.scheduled_at,
-        )}?`,
-      )
-    ) {
-      dispatch(confirmBooking(booking.id))
-        .unwrap()
-        .then(refetch)
-        .catch((err) => window.alert(err || 'Не удалось подтвердить бронь'));
-    }
-  };
-
-  const handleCancel = (booking) => {
-    const reason = window.prompt('Причина отмены (пометка):');
-    if (reason === null) return;
-    if (!reason.trim()) {
-      window.alert('Укажите причину отмены');
-      return;
-    }
-    dispatch(cancelBookingAdmin({ bookingId: booking.id, reason }))
-      .unwrap()
-      .then(refetch)
-      .catch((err) => window.alert(err || 'Не удалось отменить бронь'));
+  // помещается ли занятие выбранной брони в слот (занятие + перерыв,
+  // кроме случая, когда оно заканчивается ровно в конце дня)
+  const slotFits = (slot) => {
+    if (!selectedBooking) return true;
+    const dayEnd = minutesFromTime(workingDay?.end_time || '18:00');
+    const breakMin = Number(workingDay?.break_minutes || 0);
+    const duration = Number(selectedBooking.duration_minutes || 60);
+    const needed = slot.start + duration + (slot.start + duration < dayEnd ? breakMin : 0);
+    return needed <= dayEnd;
   };
 
   const handleSlotClick = (slot) => {
     if (!selectedBooking || slot.busyBooking) return;
 
     if (sameDay) {
-      const reason = window.prompt('Причина переноса (пометка):');
-      if (reason === null) return;
-      if (!reason.trim()) {
-        window.alert('Укажите причину переноса');
-        return;
-      }
-      dispatch(
-        rescheduleBooking({
-          bookingId: selectedBooking.id,
-          scheduledAt: `${viewDate}T${slot.time}:00`,
-          reason,
-        }),
-      )
-        .unwrap()
-        .then(() => {
+      askWithReason(
+        'Перенос брони',
+        `Перенести бронь ${selectedBooking.user_name || 'пользователя'} на ${formatDateHuman(viewDate)}, ${slot.time}?`,
+        'Перенести',
+        async (reason) => {
+          if (!reason.trim()) {
+            throw new Error('Укажите причину переноса');
+          }
+          await dispatch(
+            rescheduleBooking({
+              bookingId: selectedBooking.id,
+              scheduledAt: `${viewDate}T${slot.time}:00`,
+              reason,
+            }),
+          ).unwrap();
           refetch();
           setSelectedId(null);
           setChosenDate('');
-        })
-        .catch((err) => window.alert(err || 'Не удалось перенести бронь'));
+        },
+      );
       return;
     }
 
     // другой день — перенести нельзя, только отмена с пометкой
-    if (
-      window.confirm(
-        'Перенос на другой день невозможен — бронь будет отменена с пометкой. Продолжить?',
-      )
-    ) {
-      handleCancel(selectedBooking);
-    }
+    askConfirm(
+      'Отмена с пометкой',
+      'Перенос на другой день невозможен — бронь будет отменена с пометкой. Продолжить?',
+      'Отменить бронь',
+      async () => {
+        // открываем модалку отмены прямо из подтверждения
+        handleCancel(selectedBooking);
+      },
+    );
   };
 
   return (
@@ -285,31 +359,54 @@ const AdminBookings = () => {
 
               {slots.length > 0 && (
                 <div className={styles.slotsGrid}>
-                  {slots.map((slot) =>
-                    slot.busyBooking ? (
-                      <div
-                        key={slot.time}
-                        className={`${styles.slotChip} ${styles.slotBusy}`}
-                        title={`${slot.busyBooking.user_name || 'Пользователь'}${busyLabel(slot.busyBooking)}: ${formatDateTime(slot.busyBooking.scheduled_at)}`}
-                      >
-                        <span className={styles.slotTime}>{slot.time}</span>
-                        <span className={styles.slotInfo}>
-                          {slot.busyBooking.user_name || 'Пользователь'}
-                          {busyLabel(slot.busyBooking)}
-                        </span>
-                      </div>
-                    ) : (
+                  {slots.map((slot) => {
+                    if (slot.busyBooking) {
+                      // занятый блок растягивается на длину «занятие + перерыв» в клетках по 10 минут
+                      const span = Math.max(
+                        1,
+                        Math.ceil((slot.end - slot.start) / SLOT_STEP_MIN),
+                      );
+                      const breakNote = slot.isBreakTail ? ' (с перерывом)' : '';
+                      return (
+                        <div
+                          key={`busy-${slot.busyBooking.id}`}
+                          className={`${styles.slotChip} ${styles.slotBusy}`}
+                          style={{ gridColumn: `span ${span}` }}
+                          title={`${slot.busyBooking.user_name || 'Пользователь'}${busyLabel(slot.busyBooking)}: ${formatDateTime(slot.busyBooking.scheduled_at)}`}
+                        >
+                          <span className={styles.slotTime}>
+                            {timeFromMinutes(slot.start)}–{timeFromMinutes(slot.end)}
+                          </span>
+                          <span className={styles.slotInfo}>
+                            {slot.busyBooking.user_name || 'Пользователь'}
+                            {busyLabel(slot.busyBooking)}
+                            {breakNote}
+                          </span>
+                        </div>
+                      );
+                    }
+
+                    const fits = slotFits(slot);
+                    return (
                       <button
                         key={slot.time}
                         type="button"
-                        className={`${styles.slotChip} ${styles.slotFree}`}
+                        className={`${styles.slotChip} ${styles.slotFree} ${
+                          fits ? '' : styles.slotTight
+                        }`}
+                        disabled={!fits}
+                        title={
+                          fits
+                            ? undefined
+                            : 'Занятие с перерывом не помещается до конца рабочего дня'
+                        }
                         onClick={() => handleSlotClick(slot)}
                       >
                         <span className={styles.slotTime}>{slot.time}</span>
                         <span className={styles.slotInfo}>свободно</span>
                       </button>
-                    ),
-                  )}
+                    );
+                  })}
                 </div>
               )}
 
@@ -379,7 +476,7 @@ const AdminBookings = () => {
                           <button
                             type="button"
                             className={styles.confirmButton}
-                            onClick={() => handleConfirm(booking)}
+                            onClick={() => handleConfirmBooking(booking)}
                           >
                             Подтвердить
                           </button>
@@ -406,6 +503,52 @@ const AdminBookings = () => {
             </table>
           )}
         </>
+      )}
+
+      {/* ── Модальное окно подтверждения ── */}
+      {confirm && (
+        <div className={styles.overlay} role="presentation" onClick={() => setConfirm(null)}>
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className={styles.modalTitle}>{confirm.title}</h3>
+            <p className={styles.modalMessage}>{confirm.message}</p>
+            {confirm.inputLabel && (
+              <label className={styles.modalInputLabel}>
+                {confirm.inputLabel}
+                <input
+                  type="text"
+                  className={styles.modalInput}
+                  value={confirm.inputValue}
+                  autoFocus
+                  onChange={(e) =>
+                    setConfirm({ ...confirm, inputValue: e.target.value })
+                  }
+                />
+              </label>
+            )}
+            {actionError && <p className={styles.modalError}>{actionError}</p>}
+            <div className={styles.modalActions}>
+              <button
+                type="button"
+                className={styles.modalButton}
+                onClick={() => setConfirm(null)}
+              >
+                Отмена
+              </button>
+              <button
+                type="button"
+                className={styles.modalButtonDanger}
+                onClick={handleConfirmAction}
+              >
+                {confirm.confirmLabel}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

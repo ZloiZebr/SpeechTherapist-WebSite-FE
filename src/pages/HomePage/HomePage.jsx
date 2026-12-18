@@ -38,7 +38,6 @@ function HomePage() {
           />
           <div className={styles.actions}>
             <Link to="/services" className={styles.button}>Посмотреть услуги</Link>
-            <Link to="/contacts" className={styles.buttonOutline}>Записаться на занятие</Link>
           </div>
         </section>
 

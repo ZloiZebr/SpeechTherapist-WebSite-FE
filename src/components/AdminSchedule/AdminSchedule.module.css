@@ -1,0 +1,121 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.sectionTitle {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+.dateRow {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dateLabel {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.dateInput {
+  font: inherit;
+  padding: 6px 10px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--item-bg-hover);
+  border-radius: 12px;
+  margin-left: 6px;
+}
+
+.dayTitle {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 6px;
+}
+
+.slotChip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.slotFree {
+  background: var(--card);
+  color: var(--text-light);
+  border: 1px dashed var(--item-bg-hover);
+}
+
+/* занятый блок — всегда целая строка сетки: не вылезает и не переносится криво */
+.slotBusy {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #f3e0ea;
+  color: #8a2b60;
+  border: 1px solid #d9a8c4;
+  padding: 8px 12px;
+}
+
+.slotTime {
+  font-weight: 700;
+}
+
+.slotInfo {
+  font-size: 11px;
+}
+
+.note,
+.noteError {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.note {
+  color: var(--text-light);
+}
+
+.noteError {
+  color: #c62828;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .slotFree {
+  background: var(--card);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .slotBusy {
+  background: #3a1230;
+  color: #e3a8cd;
+  border-color: #5a3a4e;
+}
+
+[data-theme='dark'] .noteError {
+  color: #e57373;
+}
