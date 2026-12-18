@@ -21,7 +21,10 @@ import {
   selectCreatedBooking,
   selectUpdateStatus,
   selectUpdateError,
+  selectMyChildren,
+  selectMyChildrenStatus,
 } from '@/store/slices/booking';
+import ChildBooking from '@/components/ChildBooking';
 import styles from './BookingPage.module.css';
 
 const BookingPage = () => {
@@ -46,9 +49,13 @@ const BookingPage = () => {
   const createdBooking = useSelector(selectCreatedBooking);
   const updateStatus = useSelector(selectUpdateStatus);
   const updateError = useSelector(selectUpdateError);
+  const children = useSelector(selectMyChildren);
+  const childrenStatus = useSelector(selectMyChildrenStatus);
 
   const [selectedDayId, setSelectedDayId] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
+  // для кого занятие: выбранный ребёнок или комментарий в примечании
+  const [childBooking, setChildBooking] = useState({ childId: null, notes: '' });
 
   useEffect(() => {
     dispatch(fetchServiceCatalog());
@@ -65,6 +72,10 @@ const BookingPage = () => {
     setSelectedTime(null);
     dispatch(fetchAvailability({ workingDayId: dayId, serviceId: Number(serviceId) }));
   };
+
+  // ребёнок обязателен только если детей двое и больше (тогда нужно выбрать одного)
+  const childRequired = childrenStatus === 'succeeded' && children.length >= 2;
+  const canSubmitChild = !childRequired || childBooking.childId !== null;
 
   const handleBook = () => {
     const day = days.find((d) => d.id === selectedDayId);
@@ -84,6 +95,8 @@ const BookingPage = () => {
           workingDayId: selectedDayId,
           // наивное локальное время — бэкенд сам пометит зоной проекта
           scheduledAt: `${day.date}T${selectedTime.slice(0, 8)}`,
+          childId: childBooking.childId,
+          notes: childBooking.notes.trim() || null,
         }),
       );
     }
@@ -201,16 +214,24 @@ const BookingPage = () => {
           </>
         )}
 
+        {/* Шаг 3: для кого занятие — не показываем в режиме переноса */}
+        {!isReschedule && (
+          <>
+            <h2 className={styles.subtitle}>3. Для кого занятие</h2>
+            <ChildBooking value={childBooking} onChange={setChildBooking} />
+          </>
+        )}
+
         {(createError || updateError) && (
           <p className={styles.noteError}>{isReschedule ? updateError : createError}</p>
         )}
 
-        {/* Шаг 3: подтверждение */}
+        {/* Шаг 4: подтверждение */}
         <div className={styles.row}>
           <button
             type="button"
             className={styles.primaryButton}
-            disabled={selectedDayId === null || !selectedTime || busy}
+            disabled={selectedDayId === null || !selectedTime || busy || !canSubmitChild}
             onClick={handleBook}
           >
             {busy

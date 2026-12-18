@@ -1,0 +1,409 @@
+/* ───── Светлая тема ───── */
+
+.block {
+  padding: 8px 4px;
+}
+
+/* заголовок по центру области */
+.title {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  color: #4a1933;
+  text-align: center;
+}
+
+.note {
+  color: #999;
+}
+
+.noteError {
+  color: #c0392b;
+  margin: 8px 0;
+}
+
+.noteSuccess {
+  color: #2e7d32;
+  margin: 8px 0;
+}
+
+/* обёртка: таблица не распирает блок, а прокручивается на узких экранах */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 860px; /* семь колонок требуют больше места */
+  table-layout: fixed; /* колонки делят ширину по заданным долям */
+  border-collapse: collapse;
+}
+
+/* ── выравнивание шапки: текстовые влево, числовые и кнопки по центру ── */
+.table th:nth-child(1),
+.table th:nth-child(2) {
+  text-align: left;
+}
+
+.table th:nth-child(3),
+.table th:nth-child(4),
+.table th:nth-child(5),
+.table th:nth-child(6),
+.table th:nth-child(7) {
+  text-align: center;
+}
+
+/* ── доли ширины колонок: описание — самая широкая, кнопкам — по длине слов ── */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  width: 14%;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  width: 26%;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 11%;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+  width: 12%;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 6%;
+}
+
+.table th:nth-child(6),
+.table td:nth-child(6) {
+  width: 13%;
+}
+
+.table th:nth-child(7),
+.table td:nth-child(7) {
+  width: 18%;
+}
+
+.table th {
+  padding: 10px;
+  border-bottom: 2px solid #e3d0dd;
+  color: #8a2b60;
+  font-size: 14px;
+}
+
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0e3eb;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+/* деактивированные услуги — бледные внизу списка */
+.inactiveRow {
+  opacity: 0.45;
+}
+
+.nameCell {
+  font-weight: 600;
+  color: #4a1933;
+}
+
+.descCell {
+  font-size: 14px;
+  color: #6b5563;
+}
+
+.centerCell {
+  text-align: center;
+}
+
+/* ячейка с одной кнопкой — кнопка по центру своего столбца */
+.buttonCell {
+  text-align: center;
+}
+
+/* ── кнопки действий ── */
+.editButton,
+.activateButton,
+.deactivateButton {
+  white-space: nowrap;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600; /* плотнее шрифт — лучше читается на бледном фоне */
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Редактировать и Активировать: бледно-зелёный ховер, тёмно-зелёный текст */
+.editButton,
+.activateButton {
+  background: #fff;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.editButton:hover,
+.activateButton:hover {
+  background: #c8e6c9; /* бледно-зелёный */
+  border-color: #66bb6a;
+  color: #1b5e20; /* контрастный тёмно-зелёный текст */
+}
+
+/* Деактивировать: бледно-красный ховер, тёмно-красный текст */
+.deactivateButton {
+  background: #fff;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.deactivateButton:hover {
+  background: #ffcdd2; /* бледно-красный */
+  border-color: #e57373;
+  color: #b71c1c; /* контрастный тёмно-красный текст */
+}
+
+.editButton:disabled,
+.activateButton:disabled,
+.deactivateButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* отдельный блок под списком услуг — компактный и по центру */
+.formBlock {
+  margin: 20px auto 0; /* центрирование по горизонтали */
+  max-width: 560px;    /* форма не растягивается на всю ширину */
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+}
+
+.formTitle {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: #4a1933;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%; /* ширину ограничивает сам .formBlock */
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.label {
+  font-size: 13px;
+  color: #6b5563;
+}
+
+.input,
+.textarea {
+  font: inherit;
+  padding: 8px 10px;
+  color: #4a1933;
+  background: #fff;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #8a2b60;
+}
+
+.textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.rowThree {
+  display: flex;
+  gap: 12px;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;            /* вплотную к тексту, вместо 8px */
+  width: fit-content;  /* блок по размеру содержимого, а не на всю ширину */
+  cursor: pointer;
+}
+
+.checkboxRow input[type='checkbox'] {
+  margin: 0;           /* убирает встроенный отступ чекбокса */
+  accent-color: #8a2b60;
+}
+
+.checkboxRow span {
+  white-space: nowrap; /* «Услуга доступна в каталоге» всегда в одну строку */
+}
+
+.formActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.primaryButton {
+  background: #8a2b60;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #6f2250;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ghostButton {
+  background: transparent;
+  color: #6b5563;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ghostButton:hover {
+  background: #faf3f7;
+  border-color: #8a2b60;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .title,
+[data-theme='dark'] .formTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .nameCell {
+  color: var(--text);
+}
+
+[data-theme='dark'] .descCell,
+[data-theme='dark'] .label {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .table th {
+  color: var(--accent-dark);
+  border-bottom-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .table td {
+  border-bottom-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .noteSuccess {
+  color: #81c784;
+}
+
+[data-theme='dark'] .editButton,
+[data-theme='dark'] .activateButton {
+  background: var(--card);
+  color: #81c784; /* светло-зелёный текст на тёмном */
+  border-color: #4a6b4f;
+}
+
+[data-theme='dark'] .editButton:hover,
+[data-theme='dark'] .activateButton:hover {
+  background: #2e4a33; /* тёмный бледно-зелёный фон */
+  border-color: #81c784;
+  color: #c8e6c9;
+}
+
+[data-theme='dark'] .deactivateButton {
+  background: var(--card);
+  color: #ef9a9a; /* светло-красный текст на тёмном */
+  border-color: #6b4a4a;
+}
+
+[data-theme='dark'] .deactivateButton:hover {
+  background: #4a2e2e; /* тёмный бледно-красный фон */
+  border-color: #ef9a9a;
+  color: #ffcdd2;
+}
+
+[data-theme='dark'] .editButton:disabled,
+[data-theme='dark'] .activateButton:disabled,
+[data-theme='dark'] .deactivateButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-theme='dark'] .checkboxRow input[type='checkbox'] {
+  accent-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .formBlock {
+  background: var(--card);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .input,
+[data-theme='dark'] .textarea {
+  color: var(--text);
+  background: var(--item-bg);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .input:focus,
+[data-theme='dark'] .textarea:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .checkboxRow {
+  color: var(--text);
+}
+
+[data-theme='dark'] .primaryButton {
+  background: var(--accent-dark);
+  color: #4a2040;
+}
+
+[data-theme='dark'] .primaryButton:hover:not(:disabled) {
+  background: var(--accent-dark);
+  filter: brightness(1.1);
+}
+
+[data-theme='dark'] .ghostButton {
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .ghostButton:hover {
+  background: var(--item-bg);
+  border-color: var(--accent-dark);
+}

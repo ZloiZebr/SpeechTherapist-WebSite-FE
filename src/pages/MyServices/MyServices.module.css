@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 0 24px; /* отступы слева и справа от краёв страницы */
 }
 
 .table {
@@ -107,7 +108,7 @@
 }
 
 .deleteButton:hover {
-  background: #d98275;
+  background: #d98275 !important;
 }
 
 .deleteButton:disabled {
@@ -115,20 +116,25 @@
   cursor: not-allowed;
 }
 
+/* ── кнопка «Изменить» ── */
 .rescheduleButton {
-  background: var(--card);
-  color: var(--btn-bg);
-  font-size: 12px;
-  padding: 5px 12px;
-  border: 1px solid var(--btn-bg);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 0.2s ease;
   white-space: nowrap;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  color: #8a2b60; /* фирменный малиновый — нейтральное действие для переноса */
+  border: 1px solid #d9a8c4;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.rescheduleButton:hover {
-  background: var(--item-bg);
+.rescheduleButton:hover:not(:disabled) {
+  background: #8a2b60; /* насыщенный фон */
+  border-color: #8a2b60;
+  color: #fff; /* белый текст — слиться невозможно */
 }
 
 .rescheduleButton:disabled {
@@ -158,6 +164,7 @@
   font-size: 18px;
   font-weight: 600;
   color: var(--text);
+  text-align: center;
 }
 
 .divider {
@@ -254,4 +261,16 @@
 }
 .bookButton:hover {
   background: #a5d6a7 !important;
+}
+
+[data-theme='dark'] .rescheduleButton {
+  background: var(--card);
+  color: #e3a8cd;
+  border-color: #5a3a4e;
+}
+
+[data-theme='dark'] .rescheduleButton:hover:not(:disabled) {
+  background: #c9a3bd; /* светлая заливка */
+  border-color: #c9a3bd;
+  color: #3a1230; /* тёмный текст — максимальный контраст */
 }

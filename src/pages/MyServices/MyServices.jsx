@@ -1,11 +1,12 @@
 // src/components/MyServices/MyServices.jsx
 import styles from './MyServices.module.css';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import {
   fetchMyServices,
   fetchServiceCatalog,
+  fetchMyChildren,
   fetchMyBookings,
   deleteUserService,
   cancelBooking,
@@ -19,7 +20,9 @@ import {
   selectDeleteError,
   selectCancelStatus,
   selectCancelError,
+  selectMyChildren,
 } from '@/store/slices/booking';
+import { childLabel } from '@/components/ChildBooking';
 
 const formatPrice = (price) => `${Number(price).toLocaleString('ru-RU')} ₽`;
 
@@ -58,12 +61,20 @@ const MyServices = () => {
   const deleteError = useSelector(selectDeleteError);
   const cancelStatus = useSelector(selectCancelStatus);
   const cancelError = useSelector(selectCancelError);
+  const children = useSelector(selectMyChildren);
 
   useEffect(() => {
     dispatch(fetchMyServices());
     dispatch(fetchServiceCatalog());
     dispatch(fetchMyBookings());
+    dispatch(fetchMyChildren());
   }, [dispatch]);
+
+  // справочник детей по id: { id: child }
+  const childrenById = useMemo(
+    () => Object.fromEntries(children.map((c) => [c.id, c])),
+    [children],
+  );
 
   const getServiceInfo = (serviceId) => catalog.find((s) => s.id === serviceId);
 
@@ -71,6 +82,19 @@ const MyServices = () => {
   const activeBookings = myBookings
     .filter((b) => b.status === 'pending' || b.status === 'confirmed')
     .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+
+  // отменённые — от свежих к старым
+  const cancelledBookings = myBookings
+    .filter((b) => b.status === 'cancelled')
+    .sort((a, b) => new Date(b.scheduled_at) - new Date(a.scheduled_at));
+
+  // сумма к оплате: только подтверждённые брони, по фиксированной цене покупки
+  const amountDue = activeBookings
+    .filter((b) => b.status === 'confirmed')
+    .reduce((total, b) => {
+      const userService = myServices.find((us) => us.id === b.user_service_id);
+      return total + (userService ? Number(userService.fixed_price) : 0);
+    }, 0);
 
   const handleDeleteService = (userServiceId) => {
     if (
@@ -98,8 +122,18 @@ const MyServices = () => {
           // остаток занятий меняется на бэкенде — перезапрашиваем данные
           dispatch(fetchMyServices());
           dispatch(fetchMyBookings());
-        });
+        })
+        .catch((err) => window.alert(err || 'Не удалось отменить бронирование'));
     }
+  };
+
+  // имя ребёнка для брони: по child_id из справочника детей
+  const childNameOf = (booking) => {
+    if (booking.child_id) {
+      const child = childrenById[booking.child_id];
+      return child ? childLabel(child) : null;
+    }
+    return null;
   };
 
   return (
@@ -184,7 +218,9 @@ const MyServices = () => {
                                 ? 'Занятия по абонементу закончились'
                                 : undefined
                             }
-                            onClick={() => navigate(`/booking/${us.service_id}`)}
+                            onClick={() =>
+                              navigate(`/booking/${us.service_id}`)
+                            }
                           >
                             {hasActiveBookings
                               ? `Забронировано на ${formatDateTime(nextBooking.scheduled_at)}`
@@ -229,95 +265,159 @@ const MyServices = () => {
           )}
 
           {activeBookings.length > 0 && (
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Услуга</th>
-                  <th>Дата и время</th>
-                  <th>Статус</th>
-                  <th>Комментарий</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {activeBookings.map((booking) => {
-                  const userService = myServices.find(
-                    (us) => us.id === booking.user_service_id,
-                  );
-                  const serviceInfo = userService
-                    ? getServiceInfo(userService.service_id)
-                    : null;
+            <>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Услуга</th>
+                    <th>Ребёнок</th>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Комментарий</th>
+                    <th>К оплате</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {activeBookings.map((booking) => {
+                    const userService = myServices.find(
+                      (us) => us.id === booking.user_service_id,
+                    );
+                    const serviceInfo = userService
+                      ? getServiceInfo(userService.service_id)
+                      : null;
+                    const childName = childNameOf(booking);
 
-                  // отмена — не позднее чем за 24 часа до занятия
-                  const canCancel =
-                    new Date(booking.scheduled_at).getTime() >
-                    Date.now() + CANCEL_WINDOW_MS;
-                  // перенос — только пока бронь не подтверждена админом
-                  const canReschedule = booking.status === 'pending';
+                    // отмена — не позднее чем за 24 часа до занятия
+                    const canCancel =
+                      new Date(booking.scheduled_at).getTime() >
+                      Date.now() + CANCEL_WINDOW_MS;
+                    // перенос — только пока бронь не подтверждена админом
+                    const canReschedule = booking.status === 'pending';
 
-                  return (
-                    <tr key={booking.id}>
-                      <td className={styles.nameCell}>
-                        {serviceInfo
-                          ? serviceInfo.name
-                          : `Услуга №${booking.user_service_id}`}
-                      </td>
-                      <td className={styles.centerCell}>
-                        {formatDateTime(booking.scheduled_at)}
-                      </td>
-                      <td className={styles.centerCell}>
-                        <span
-                          className={`${styles.statusBadge} ${
-                            booking.status === 'confirmed'
-                              ? styles.statusConfirmed
-                              : styles.statusPending
-                          }`}
-                        >
-                          {STATUS_LABELS[booking.status]}
-                        </span>
-                      </td>
-                      <td className={styles.notesCell}>
-                        {booking.notes || '—'}
-                      </td>
-                      <td className={styles.actionCell}>
-                        <div className={styles.actionGroup}>
-                          <button
-                            type="button"
-                            className={styles.rescheduleButton}
-                            disabled={!canReschedule}
-                            title={
-                              canReschedule
-                                ? undefined
-                                : 'Подтверждённое занятие можно перенести только через администратора'
-                            }
-                            onClick={() =>
-                              navigate(
-                                `/booking/${userService?.service_id}?reschedule=${booking.id}`,
-                              )
-                            }
+                    return (
+                      <tr key={booking.id}>
+                        <td className={styles.nameCell}>
+                          {serviceInfo
+                            ? serviceInfo.name
+                            : `Услуга №${booking.user_service_id}`}
+                        </td>
+                        <td className={styles.centerCell}>
+                          {childName || '—'}
+                        </td>
+                        <td className={styles.centerCell}>
+                          {formatDateTime(booking.scheduled_at)}
+                        </td>
+                        <td className={styles.centerCell}>
+                          <span
+                            className={`${styles.statusBadge} ${
+                              booking.status === 'confirmed'
+                                ? styles.statusConfirmed
+                                : styles.statusPending
+                            }`}
                           >
-                            Изменить
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.deleteButton}
-                            disabled={!canCancel || cancelStatus === 'loading'}
-                            title={
-                              canCancel
-                                ? undefined
-                                : 'Отменить можно не позднее чем за 24 часа до занятия'
-                            }
-                            onClick={() => handleCancelBooking(booking.id)}
-                          >
-                            Отменить
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                            {STATUS_LABELS[booking.status]}
+                          </span>
+                        </td>
+                        <td className={styles.notesCell}>
+                          {booking.notes || '—'}
+                        </td>
+                        <td className={styles.amountCell}>
+                          {booking.status === 'confirmed' && userService
+                            ? formatPrice(userService.fixed_price)
+                            : '—'}
+                        </td>
+                        <td className={styles.actionCell}>
+                          <div className={styles.actionGroup}>
+                            <button
+                              type="button"
+                              className={styles.rescheduleButton}
+                              disabled={!canReschedule}
+                              title={
+                                canReschedule
+                                  ? undefined
+                                  : 'Подтверждённое занятие можно перенести только через администратора'
+                              }
+                              onClick={() =>
+                                navigate(
+                                  `/booking/${userService?.service_id}?reschedule=${booking.id}`,
+                                )
+                              }
+                            >
+                              Изменить
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.deleteButton}
+                              disabled={!canCancel || cancelStatus === 'loading'}
+                              title={
+                                canCancel
+                                  ? undefined
+                                  : 'Отменить можно не позднее чем за 24 часа до занятия'
+                              }
+                              onClick={() => handleCancelBooking(booking.id)}
+                            >
+                              Отменить
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              {/* ── Итог к оплате по подтверждённым броням ── */}
+              <p className={styles.amountTotal}>
+                Итого к оплате: <span>{formatPrice(amountDue)}</span>
+              </p>
+            </>
+          )}
+
+          {/* ── Блок 3: отменённые занятия (в том числе отменённые админом) ── */}
+          {cancelledBookings.length > 0 && (
+            <>
+              <hr className={styles.divider} />
+              <h2 className={styles.sectionTitle}>Отменённые занятия</h2>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Услуга</th>
+                    <th>Ребёнок</th>
+                    <th>Дата и время</th>
+                    <th>Примечание</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cancelledBookings.map((booking) => {
+                    const userService = myServices.find(
+                      (us) => us.id === booking.user_service_id,
+                    );
+                    const serviceInfo = userService
+                      ? getServiceInfo(userService.service_id)
+                      : null;
+                    return (
+                      <tr key={booking.id}>
+                        <td className={styles.nameCell}>
+                          {serviceInfo
+                            ? serviceInfo.name
+                            : `Услуга №${booking.user_service_id}`}
+                        </td>
+                        <td className={styles.centerCell}>
+                          {childNameOf(booking) || '—'}
+                        </td>
+                        <td className={styles.centerCell}>
+                          {formatDateTime(booking.scheduled_at)}
+                        </td>
+                        <td className={styles.notesCell}>
+                          {booking.notes || '—'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
           )}
         </>
       )}
@@ -326,3 +426,4 @@ const MyServices = () => {
 };
 
 export default MyServices;
+  

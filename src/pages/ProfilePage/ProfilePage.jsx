@@ -7,7 +7,6 @@ import ProfileData from '@/components/ProfileData';
 // порядок кнопок в ассайде
 const SECTIONS = [
   { id: 'profile', label: 'Мои данные' },
-  { id: 'booking', label: 'Забронировать' },
   { id: 'history', label: 'История' },
 ];
 
@@ -23,9 +22,6 @@ const ProfilePage = () => {
         {/* Контент слева */}
         <main className={styles.content}>
           {activeSection === 'profile' && <ProfileData />}
-          {activeSection === 'booking' && (
-            <p className={styles.placeholder}>Раздел «Забронировать» — в разработке</p>
-          )}
           {activeSection === 'history' && (
             <p className={styles.placeholder}>Раздел «История» — в разработке</p>
           )}

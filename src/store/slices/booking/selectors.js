@@ -1,4 +1,3 @@
-// src/store/slices/booking/selectors.js
 export const selectMyServices = (state) => state.booking.myServices;
 export const selectMyServicesStatus = (state) => state.booking.myServicesStatus;
 export const selectMyServicesError = (state) => state.booking.myServicesError;
@@ -21,3 +20,16 @@ export const selectUpdateError = (state) => state.booking.updateError;
 export const selectDeleteStatus = (state) => state.booking.deleteStatus;
 export const selectDeleteError = (state) => state.booking.deleteError;
 
+// дети текущего пользователя
+export const selectMyChildren = (state) => state.booking.children.items;
+export const selectMyChildrenStatus = (state) => state.booking.children.status;
+export const selectMyChildrenError = (state) => state.booking.children.error;
+
+// ── админка ──
+export const selectAdminBookings = (state) => state.booking.adminBookings;
+export const selectAdminBookingsStatus = (state) =>
+  state.booking.adminBookingsStatus;
+export const selectAdminBookingsError = (state) =>
+  state.booking.adminBookingsError;
+export const selectAdminWorkingDays = (state) =>
+  state.booking.adminWorkingDays;

@@ -1,4 +1,3 @@
-
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { api } from '@/api';
 
@@ -26,6 +25,19 @@ export const fetchServiceCatalog = createAsyncThunk(
       return data;
     } catch (err) {
       return rejectWithValue(err.response?.data?.detail ?? 'Не удалось загрузить каталог услуг');
+    }
+  },
+);
+
+// Дети текущего пользователя — для выбора «для кого занятие»
+export const fetchMyChildren = createAsyncThunk(
+  'booking/fetchMyChildren',
+  async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get('/users/me/children');
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось загрузить детей');
     }
   },
 );
@@ -61,12 +73,14 @@ export const fetchAvailability = createAsyncThunk(
 // Создание брони
 export const createBooking = createAsyncThunk(
   'booking/createBooking',
-  async ({ serviceId, workingDayId, scheduledAt }, { rejectWithValue }) => {
+  async ({ serviceId, workingDayId, scheduledAt, childId, notes }, { rejectWithValue }) => {
     try {
       const { data } = await api.post('/bookings', {
         service_id: serviceId,
         working_day_id: workingDayId,
         scheduled_at: scheduledAt,
+        child_id: childId ?? null,
+        notes: notes || null,
       });
       return data;
     } catch (err) {
@@ -122,6 +136,81 @@ export const deleteUserService = createAsyncThunk(
       return userServiceId;
     } catch (e) {
       return rejectWithValue(e.response?.data?.detail ?? 'Не удалось удалить услугу');
+    }
+  },
+);
+
+// ───── Админские действия ─────
+
+// Все брони всех пользователей (админский GET /bookings)
+export const fetchAdminBookings = createAsyncThunk(
+  'booking/fetchAdminBookings',
+  async (filters = {}, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get('/bookings', { params: filters });
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось загрузить заявки');
+    }
+  },
+);
+
+// Подтвердить бронь — через смену статуса
+export const confirmBooking = createAsyncThunk(
+  'booking/confirmBooking',
+  async (bookingId, { rejectWithValue }) => {
+    try {
+      const { data } = await api.patch(`/bookings/${bookingId}/status`, {
+        status: 'confirmed',
+      });
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось подтвердить бронь');
+    }
+  },
+);
+
+// Перенести бронь админом (в пределах того же дня)
+export const rescheduleBooking = createAsyncThunk(
+  'booking/rescheduleBooking',
+  async ({ bookingId, scheduledAt, reason }, { rejectWithValue }) => {
+    try {
+      const { data } = await api.patch(`/bookings/${bookingId}/reschedule`, {
+        scheduled_at: scheduledAt,
+        reason,
+      });
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось перенести бронь');
+    }
+  },
+);
+
+// Отменить бронь с пометкой (админ) — через смену статуса
+export const cancelBookingAdmin = createAsyncThunk(
+  'booking/cancelBookingAdmin',
+  async ({ bookingId, reason }, { rejectWithValue }) => {
+    try {
+      const { data } = await api.patch(`/bookings/${bookingId}/status`, {
+        status: 'cancelled',
+        reason,
+      });
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось отменить бронь');
+    }
+  },
+);
+
+// Все рабочие дни (для сетки слотов админа)
+export const fetchAdminWorkingDays = createAsyncThunk(
+  'booking/fetchAdminWorkingDays',
+  async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get('/workingdays');
+      return data;
+    } catch (e) {
+      return rejectWithValue(e.response?.data?.detail ?? 'Не удалось загрузить рабочие дни');
     }
   },
 );

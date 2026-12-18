@@ -33,3 +33,63 @@ export const purchaseService = createAsyncThunk(
     }
   },
 );
+
+// ==================== Управление услугами (админ) ====================
+
+export const fetchAdminServices = createAsyncThunk(
+  'services/fetchAdminServices',
+  async (_, { rejectWithValue }) => {
+    try {
+      // без фильтра is_active — возвращаются и активные, и деактивированные
+      const { data } = await api.get('/services/base');
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.detail ?? 'Не удалось загрузить услуги',
+      );
+    }
+  },
+);
+
+export const createAdminService = createAsyncThunk(
+  'services/createAdminService',
+  async (payload, { rejectWithValue }) => {
+    try {
+      const { data } = await api.post('/services/base', payload);
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.detail ?? 'Не удалось создать услугу',
+      );
+    }
+  },
+);
+
+export const updateAdminService = createAsyncThunk(
+  'services/updateAdminService',
+  async ({ serviceId, ...payload }, { rejectWithValue }) => {
+    try {
+      const { data } = await api.put(`/services/base/${serviceId}`, payload);
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.detail ?? 'Не удалось сохранить изменения',
+      );
+    }
+  },
+);
+
+export const deactivateAdminService = createAsyncThunk(
+  'services/deactivateAdminService',
+  async (serviceId, { rejectWithValue }) => {
+    try {
+      await api.delete(`/services/base/${serviceId}`);
+      return serviceId;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.detail ?? 'Не удалось деактивировать услугу',
+      );
+    }
+  },
+);
+

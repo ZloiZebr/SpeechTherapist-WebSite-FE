@@ -6,6 +6,9 @@ import CommentsModeration from '@/components/CommentsModeration';
 import MediaAdmin from '@/components/Admin/MediaAdmin/MediaAdmin';
 import ArticleCreate from './ArticleCreate/ArticleCreate';
 import AdminWorkingDays from '@/components/AdminWorkingDays';
+import AdminServices from '@/components/Admin/AdminServices';
+import AdminBookings from '@/components/AdminBookings';
+
 
 // порядок кнопок в ассайде
 const SECTIONS = [
@@ -35,15 +38,11 @@ const AdminPage = () => {
           {activeSection === 'questions' && (
             <p className={styles.placeholder}>Раздел «Вопросы пользователей» — в разработке</p>
           )}
-          {activeSection === 'booking' && (
-            <p className={styles.placeholder}>Раздел «Бронирование» — в разработке</p>
-          )}
+          {activeSection === 'booking' && <AdminBookings />}
           {activeSection === 'workingDays' && <AdminWorkingDays />}
           {activeSection === 'moderation' && <CommentsModeration />}
           {activeSection === 'media' && <MediaAdmin />}
-          {activeSection === 'services' && (
-            <p className={styles.placeholder}>Раздел «Управление услугами» — в разработке</p>
-          )}
+          {activeSection === 'services' && <AdminServices />}
           {activeSection === 'articles' && <ArticleCreate />}
           {activeSection === 'users' && (
             <p className={styles.placeholder}>Раздел «Управление пользователями» — в разработке</p>

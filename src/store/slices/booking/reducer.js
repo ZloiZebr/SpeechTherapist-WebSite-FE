@@ -1,8 +1,8 @@
-// src/store/slices/booking/reducer.js
 import { createSlice } from '@reduxjs/toolkit';
 import {
   fetchMyServices,
   fetchServiceCatalog,
+  fetchMyChildren,
   fetchAvailableDays,
   fetchAvailability,
   createBooking,
@@ -10,6 +10,11 @@ import {
   deleteUserService,
   cancelBooking,
   updateBooking,
+  fetchAdminBookings,
+  confirmBooking,
+  rescheduleBooking,
+  cancelBookingAdmin,
+  fetchAdminWorkingDays,
 } from './thunks';
 
 const bookingSlice = createSlice({
@@ -20,6 +25,9 @@ const bookingSlice = createSlice({
     myServicesError: null,
 
     myBookings: { items: [], status: 'idle', error: null },
+
+    // дети текущего пользователя — для выбора при бронировании
+    children: { items: [], status: 'idle', error: null },
 
     deleteStatus: 'idle',
     deleteError: null,
@@ -45,6 +53,12 @@ const bookingSlice = createSlice({
     createStatus: 'idle',
     createError: null,
     createdBooking: null,
+
+    // ── админка ──
+    adminBookings: [],
+    adminBookingsStatus: 'idle',
+    adminBookingsError: null,
+    adminWorkingDays: [],
   },
   reducers: {
     clearBookingError(state) {
@@ -80,6 +94,19 @@ const bookingSlice = createSlice({
       })
       .addCase(fetchServiceCatalog.rejected, (state) => {
         state.catalogStatus = 'failed';
+      })
+
+      .addCase(fetchMyChildren.pending, (state) => {
+        state.children.status = 'loading';
+        state.children.error = null;
+      })
+      .addCase(fetchMyChildren.fulfilled, (state, action) => {
+        state.children.status = 'succeeded';
+        state.children.items = action.payload;
+      })
+      .addCase(fetchMyChildren.rejected, (state, action) => {
+        state.children.status = 'failed';
+        state.children.error = action.payload;
       })
 
       .addCase(fetchAvailableDays.pending, (state) => {
@@ -191,6 +218,45 @@ const bookingSlice = createSlice({
       .addCase(updateBooking.rejected, (state, action) => {
         state.updateStatus = 'failed';
         state.updateError = action.payload;
+      })
+
+      // ── админка ──
+      .addCase(fetchAdminBookings.pending, (state) => {
+        state.adminBookingsStatus = 'loading';
+        state.adminBookingsError = null;
+      })
+      .addCase(fetchAdminBookings.fulfilled, (state, action) => {
+        state.adminBookingsStatus = 'succeeded';
+        state.adminBookings = action.payload;
+      })
+      .addCase(fetchAdminBookings.rejected, (state, action) => {
+        state.adminBookingsStatus = 'failed';
+        state.adminBookingsError = action.payload;
+      })
+
+      .addCase(confirmBooking.fulfilled, (state, action) => {
+        const index = state.adminBookings.findIndex(
+          (b) => b.id === action.payload.id,
+        );
+        if (index !== -1) state.adminBookings[index] = action.payload;
+      })
+
+      .addCase(rescheduleBooking.fulfilled, (state, action) => {
+        const index = state.adminBookings.findIndex(
+          (b) => b.id === action.payload.id,
+        );
+        if (index !== -1) state.adminBookings[index] = action.payload;
+      })
+
+      .addCase(cancelBookingAdmin.fulfilled, (state, action) => {
+        const index = state.adminBookings.findIndex(
+          (b) => b.id === action.payload.id,
+        );
+        if (index !== -1) state.adminBookings[index] = action.payload;
+      })
+
+      .addCase(fetchAdminWorkingDays.fulfilled, (state, action) => {
+        state.adminWorkingDays = action.payload;
       });
   },
 });

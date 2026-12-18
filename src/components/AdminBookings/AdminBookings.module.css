@@ -1,0 +1,401 @@
+/* src/components/AdminBookings/AdminBookings.module.css */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.sectionTitle {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  table-layout: fixed;
+}
+
+.table th {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.table td {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  border-top: 1px solid var(--item-bg-hover);
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.table tbody tr:hover {
+  background: var(--item-bg);
+}
+
+/* выбранная строка подсвечена — она открыла панель слотов */
+.selectedRow {
+  background: var(--item-bg);
+}
+
+.nameCell {
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+
+.centerCell {
+  text-align: center;
+}
+
+.actionCell {
+  text-align: center;
+}
+
+.actionGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── кнопки действий ── */
+.confirmButton,
+.rescheduleButton,
+.cancelButton {
+  white-space: nowrap;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Подтвердить — сплошная зелёная: главное действие */
+.confirmButton {
+  background: #2e7d32;
+  color: #fff;
+  border: 1px solid #2e7d32;
+}
+
+.confirmButton:hover {
+  background: #1b5e20;
+  border-color: #1b5e20;
+}
+
+/* Перенести — малиновая, как «Изменить» в моих услугах */
+.rescheduleButton {
+  background: #fff;
+  color: #8a2b60;
+  border: 1px solid #d9a8c4;
+}
+
+.rescheduleButton:hover {
+  background: #8a2b60;
+  border-color: #8a2b60;
+  color: #fff;
+}
+
+/* Отменить — бледно-красная */
+.cancelButton {
+  background: #fff;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.cancelButton:hover {
+  background: #ffcdd2;
+  border-color: #e57373;
+  color: #b71c1c;
+}
+
+.confirmButton:disabled,
+.rescheduleButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── панель слотов ── */
+.slotPanel {
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--card);
+}
+
+.slotPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.slotPanelTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #4a1933;
+}
+
+.dateLabel {
+  font-size: 13px;
+  color: #6b5563;
+}
+
+.dateInput {
+  font: inherit;
+  padding: 6px 10px;
+  color: #4a1933;
+  background: #fff;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+}
+
+.closePanelButton {
+  background: transparent;
+  color: #6b5563;
+  border: 1px solid #e3d0dd;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.closePanelButton:hover {
+  background: #faf3f7;
+  border-color: #8a2b60;
+}
+
+.warningNote {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff3cd;
+  color: #7a5b00;
+  font-size: 14px;
+}
+
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.slotChip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.slotFree {
+  background: #fff;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.slotFree:hover {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+.slotBusy {
+  background: #f3e0ea;
+  color: #8a2b60;
+  border: 1px solid #d9a8c4;
+  cursor: default;
+}
+
+.slotTime {
+  font-weight: 700;
+}
+
+.slotInfo {
+  font-size: 12px;
+}
+
+.note {
+  color: #666;
+  font-size: 15px;
+  text-align: center;
+}
+
+.noteError {
+  color: #c62828;
+  font-size: 14px;
+  text-align: center;
+}
+
+.notesCell {
+  font-size: 13px;
+  color: var(--text-light);
+  text-align: left;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.statusPending {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.statusConfirmed {
+  background: #d9f2e0;
+  color: #1d6b3a;
+}
+
+@media (max-width: 640px) {
+  .table {
+    table-layout: auto;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .slotPanelHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .sectionTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .noteError {
+  color: #e57373;
+}
+
+[data-theme='dark'] .slotPanel {
+  background: var(--card);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .slotPanelTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .dateLabel {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .dateInput {
+  color: var(--text);
+  background: var(--item-bg);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .closePanelButton {
+  color: var(--text);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .closePanelButton:hover {
+  background: var(--item-bg);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .warningNote {
+  background: #4a3f14;
+  color: #f0d96b;
+}
+
+[data-theme='dark'] .slotFree {
+  background: var(--card);
+  color: #81c784;
+  border-color: #4a6b4f;
+}
+
+[data-theme='dark'] .slotFree:hover {
+  background: #c8e6c9;
+  border-color: #c8e6c9;
+  color: #1b5e20;
+}
+
+[data-theme='dark'] .slotBusy {
+  background: #3a1230;
+  color: #e3a8cd;
+  border-color: #5a3a4e;
+}
+
+[data-theme='dark'] .confirmButton {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+[data-theme='dark'] .confirmButton:hover {
+  background: #1b5e20;
+  border-color: #1b5e20;
+}
+
+[data-theme='dark'] .rescheduleButton {
+  background: var(--card);
+  color: #e3a8cd;
+  border-color: #5a3a4e;
+}
+
+[data-theme='dark'] .rescheduleButton:hover {
+  background: #c9a3bd;
+  border-color: #c9a3bd;
+  color: #3a1230;
+}
+
+[data-theme='dark'] .cancelButton {
+  background: var(--card);
+  color: #ef9a9a;
+  border-color: #6b4a4a;
+}
+
+[data-theme='dark'] .cancelButton:hover {
+  background: #ffcdd2;
+  border-color: #ffcdd2;
+  color: #b71c1c;
+}
