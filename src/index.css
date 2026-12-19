@@ -16,6 +16,12 @@
   --btn-bg: #8a2b60;
   --btn-bg-hover: #6e224d;
   --btn-text: #ffffff;
+
+  /* единые параметры страниц: отступ под хедер, ширина и типографика заголовков */
+  --header-offset: 30px;
+  --page-max-width: 960px;
+  --h1-size: 1.6rem;
+  --subtitle-size: 15px;
 }
 
 [data-theme='dark'] {
@@ -35,11 +41,14 @@
   --btn-text: #4a2040;
 }
 
-
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Caveat', cursive, sans-serif;
+  font-family: 'Nunito', sans-serif; /* спокойный шрифт для таблиц, форм и мелкого текста */
+}
+
+h1, h2, h3, .logoText {
+  font-family: 'Caveat', cursive;    /* рукописный — заголовки и логотип */
 }
 
 .container {
@@ -48,7 +57,9 @@ body {
   padding: 24px;
 }
 
-.round { border-radius: var(--radius); }
+.round {
+  border-radius: var(--radius);
+}
 
 .card {
   background: var(--card);

@@ -214,3 +214,19 @@ export const fetchAdminWorkingDays = createAsyncThunk(
     }
   },
 );
+
+export const completeBooking = createAsyncThunk(
+  'booking/completeBooking',
+  async (bookingId, { rejectWithValue }) => {
+    try {
+      const { data } = await api.patch(`/bookings/${bookingId}/status`, {
+        status: 'completed',
+      });
+      return data;
+    } catch (e) {
+      return rejectWithValue(
+        e?.response?.data?.detail ?? 'Не удалось отметить занятие как состоявшееся',
+      );
+    }
+  },
+);

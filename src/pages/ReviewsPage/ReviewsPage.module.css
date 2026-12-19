@@ -1,0 +1,410 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pageTitle {
+  font-size: 2rem;
+  color: var(--accent-dark);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.note {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.noteError {
+  color: #c62828;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* Карточка отзыва */
+.item {
+  position: relative; /* для оценки в правом верхнем углу */
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.pendingItem {
+  border: 1px dashed #c9c9c9;
+  background: #fafafa;
+}
+
+.content {
+  margin: 0 0 8px;
+  padding-right: 84px; /* чтобы текст не залезал под цветочки в углу */
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  white-space: pre-line;
+}
+
+/* Оценка — цветочки сакуры в правом верхнем углу */
+.rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 0; /* цветочки вплотную, без разлёта */
+  font-size: 14px;
+  line-height: 1;
+}
+
+.flower {
+  opacity: 0.25;
+}
+
+.flowerActive {
+  opacity: 1;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.author {
+  font-size: 12px;
+  color: #8a2b60;
+}
+
+.date {
+  font-size: 11px;
+  color: #999;
+}
+
+.reactions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.reactions .reactionButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+  opacity: 0.7;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.reactions .reactionButton:hover {
+  background: rgba(138, 43, 96, 0.12);
+  opacity: 1;
+}
+
+.count {
+  font-size: 12px;
+  color: #333;
+  min-width: 14px;
+}
+
+.pendingBlock {
+  margin-top: 8px;
+}
+
+.pending {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+.rejectionReason {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #b23a4e;
+}
+
+/* Кнопки «Показать все» и «Оставить отзыв» */
+.toggleButton,
+.leaveButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: fit-content;
+}
+
+.toggleButton:hover,
+.leaveButton:hover {
+  background: #6e224d;
+}
+
+.leaveBlock {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+}
+
+/* Форма отзыва */
+.form {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 14px;
+  border: 1px solid rgba(138, 43, 96, 0.35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #faf5f8;
+}
+
+.ratingPicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ratingLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a2b60;
+  margin-right: 6px;
+}
+
+.flowerPicker {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.25;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flowerPicker:hover,
+.flowerPicker:focus,
+.flowerPicker:focus-visible {
+  background: none;
+  outline: none;
+  transform: scale(1.15);
+}
+
+.flowerPicked {
+  opacity: 1;
+}
+
+.textarea {
+  font: inherit;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+  border: 1px solid rgba(138, 43, 96, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #8a2b60;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.submitButton {
+  background: #8a2b60;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #6e224d;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .pageTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .note,
+[data-theme='dark'] .hint {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .item {
+  border-color: var(--accent-dark);
+  background: var(--card);
+}
+
+[data-theme='dark'] .pendingItem {
+  border-color: var(--text-light);
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .content {
+  color: var(--text);
+}
+
+[data-theme='dark'] .author {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .date,
+[data-theme='dark'] .pending {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .count {
+  color: var(--text);
+}
+
+[data-theme='dark'] .reactions .reactionButton:hover {
+  background: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .toggleButton,
+[data-theme='dark'] .leaveButton,
+[data-theme='dark'] .submitButton {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+[data-theme='dark'] .toggleButton:hover,
+[data-theme='dark'] .leaveButton:hover,
+[data-theme='dark'] .submitButton:hover {
+  background: var(--btn-bg-hover);
+}
+
+[data-theme='dark'] .form {
+  background: var(--item-bg);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .ratingLabel {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .flowerPicker,
+[data-theme='dark'] .flowerPicker:hover,
+[data-theme='dark'] .flowerPicker:focus,
+[data-theme='dark'] .flowerPicker:focus-visible {
+  background: none;
+  outline: none;
+}
+
+[data-theme='dark'] .textarea {
+  background: var(--card);
+  border-color: var(--item-bg-hover);
+  color: var(--text);
+}
+
+[data-theme='dark'] .textarea:focus {
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .rejectionReason {
+  color: #e57373;
+}
+/* Рейтинг специалиста под заголовком */
+.ratingSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 10px 18px;
+  border: 1px solid rgba(138, 43, 96, 0.35);
+  border-radius: 12px;
+  background: #faf5f8;
+}
+
+.ratingSummaryLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a2b60;
+}
+
+.ratingSummaryFlowers {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ratingSummaryValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: #4a1933;
+}
+
+.ratingSummaryCount {
+  font-size: 12px;
+  color: #666;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .ratingSummary {
+  background: var(--item-bg);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .ratingSummaryLabel {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .ratingSummaryValue {
+  color: var(--text);
+}
+
+[data-theme='dark'] .ratingSummaryCount {
+  color: var(--text-light);
+}

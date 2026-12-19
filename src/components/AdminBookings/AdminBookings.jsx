@@ -7,6 +7,7 @@ import {
   confirmBooking,
   rescheduleBooking,
   cancelBookingAdmin,
+  completeBooking,
   fetchAdminWorkingDays,
   selectAdminBookings,
   selectAdminBookingsStatus,
@@ -27,6 +28,9 @@ const formatDateTime = (iso) => {
   });
   return `${date} в ${time}`;
 };
+
+// время занятия уже наступило?
+const isPast = (iso) => new Date(iso).getTime() <= Date.now();
 
 const formatDateHuman = (dateKey) => {
   const [y, m, d] = dateKey.split('-').map(Number);
@@ -224,6 +228,17 @@ const AdminBookings = () => {
       'Подтвердить',
       async () => {
         await dispatch(confirmBooking(booking.id)).unwrap();
+        refetch();
+      },
+    );
+
+  const handleComplete = (booking) =>
+    askConfirm(
+      'Завершение занятия',
+      `Отметить занятие с ${booking.user_name || 'пользователем'} (${formatDateTime(booking.scheduled_at)}) как состоявшееся?`,
+      'Занятие состоялось',
+      async () => {
+        await dispatch(completeBooking(booking.id)).unwrap();
         refetch();
       },
     );
@@ -481,6 +496,16 @@ const AdminBookings = () => {
                             Подтвердить
                           </button>
                         )}
+                        {booking.status === 'confirmed' &&
+                          isPast(booking.scheduled_at) && (
+                            <button
+                              type="button"
+                              className={styles.completeButton}
+                              onClick={() => handleComplete(booking)}
+                            >
+                              Занятие состоялось
+                            </button>
+                          )}
                         <button
                           type="button"
                           className={styles.rescheduleButton}

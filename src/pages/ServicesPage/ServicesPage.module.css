@@ -5,10 +5,10 @@
 }
 
 .title {
-  margin: 0 0 8px;
-  font-size: 1.6rem;
-  color: #4a1933;
+  font-size: 2rem;
+  color: var(--accent-dark);
   text-align: center;
+  margin-bottom: 24px;
 }
 
 .subtitle {

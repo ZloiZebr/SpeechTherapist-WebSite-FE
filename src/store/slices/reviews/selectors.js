@@ -1,0 +1,9 @@
+export const selectReviews = (state) => state.reviews.items;
+export const selectReviewsStatus = (state) => state.reviews.status;
+export const selectReviewsError = (state) => state.reviews.error;
+export const selectCanCreate = (state) => state.reviews.canCreate;
+export const selectCanCreateStatus = (state) => state.reviews.canCreateStatus;
+export const selectCreateStatus = (state) => state.reviews.createStatus;
+export const selectCreateError = (state) => state.reviews.createError;
+export const selectRatingSummary = (state) => state.reviews.ratingSummary;
+export const selectRatingSummaryStatus = (state) => state.reviews.ratingSummaryStatus;

@@ -12,6 +12,7 @@ import AdminFeedback from '@/components/AdminFeedback';
 import AdminUsers from '@/components/AdminUsers/AdminUsers';
 import ProfileData from '@/components/ProfileData'
 import AdminSchedule from '@/components/AdminSchedule';
+import ReviewsModeration from '@/components/ReviewsModeration/ReviewsModeration';
 
 
 // порядок кнопок в ассайде
@@ -43,7 +44,12 @@ const AdminPage = () => {
           {activeSection === 'questions' && <AdminFeedback />}
           {activeSection === 'booking' && <AdminBookings />}
           {activeSection === 'workingDays' && <AdminWorkingDays />}
-          {activeSection === 'moderation' && <CommentsModeration />}
+          {activeSection === 'moderation' && (
+            <>
+              <CommentsModeration />
+              <ReviewsModeration />
+            </>
+          )}
           {activeSection === 'media' && <MediaAdmin />}
           {activeSection === 'services' && <AdminServices />}
           {activeSection === 'articles' && <ArticleCreate />}

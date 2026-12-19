@@ -1,0 +1,164 @@
+/* src/components/ReviewsModeration/ReviewsModeration.module.css */
+.section {
+  padding: 8px;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: #4a1933;
+}
+
+.item {
+  border: 1px dashed #c9c9c9;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.rating {
+  display: inline-flex;
+  gap: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.flower {
+  opacity: 0.25;
+}
+
+.flowerActive {
+  opacity: 1;
+}
+
+.content {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #333;
+  white-space: pre-line;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.author {
+  font-size: 12px;
+  color: #8a2b60;
+}
+
+.date {
+  font-size: 11px;
+  color: #999;
+}
+
+.errorNote {
+  font-size: 12px;
+  color: #c62828;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.approveButton {
+  background: #2e7d32;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.approveButton:hover {
+  background: #1f5c24;
+}
+
+.rejectButton {
+  background: #c62828;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.rejectButton:hover {
+  background: #9a1f1f;
+}
+
+.note {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.noteError {
+  color: #c62828;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .subtitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .item {
+  border-color: var(--text-light);
+  background: var(--item-bg);
+}
+
+[data-theme='dark'] .content {
+  color: var(--text);
+}
+
+[data-theme='dark'] .author {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .date,
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .errorNote {
+  color: #e57373;
+}
+
+[data-theme='dark'] .approveButton {
+  background: #4caf7d;
+  color: #22331f;
+}
+
+[data-theme='dark'] .approveButton:hover {
+  background: #3d9c6c;
+}
+
+[data-theme='dark'] .rejectButton {
+  background: #e57373;
+  color: #3a1517;
+}
+
+[data-theme='dark'] .rejectButton:hover {
+  background: #d16a6a;
+}

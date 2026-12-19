@@ -10,6 +10,7 @@ import { workingDaysReducer } from '@/store/slices/workingDays';
 import { bookingReducer } from '@/store/slices/booking';
 import feedbackAdminReducer from '@/store/slices/feedbackAdmin';
 import adminUsersReducer from '@/store/slices/adminUsers';
+import { reviewsReducer } from '@/store/slices/reviews';
 
 export default configureStore({
   reducer: {
@@ -22,6 +23,7 @@ export default configureStore({
     booking: bookingReducer,
     feedbackAdmin: feedbackAdminReducer,
     adminUsers: adminUsersReducer,
+    reviews: reviewsReducer,
     services,
   },
 })

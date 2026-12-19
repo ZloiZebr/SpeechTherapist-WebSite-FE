@@ -78,6 +78,7 @@
 
 /* ── кнопки действий ── */
 .confirmButton,
+.completeButton,
 .rescheduleButton,
 .cancelButton {
   white-space: nowrap;
@@ -90,7 +91,7 @@
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Подтвердить — сплошная зелёная: главное действие */
+/* Подтвердить и «Занятие состоялось» — сплошные зелёные: главные действия */
 .confirmButton {
   background: #2e7d32;
   color: #fff;
@@ -98,6 +99,17 @@
 }
 
 .confirmButton:hover {
+  background: #1b5e20;
+  border-color: #1b5e20;
+}
+
+.completeButton {
+  background: #2e7d32;
+  color: #fff;
+  border: 1px solid #2e7d32;
+}
+
+.completeButton:hover {
   background: #1b5e20;
   border-color: #1b5e20;
 }
@@ -129,6 +141,7 @@
 }
 
 .confirmButton:disabled,
+.completeButton:disabled,
 .rescheduleButton:disabled,
 .cancelButton:disabled {
   opacity: 0.5;
@@ -202,10 +215,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: 6px;
-}
-
-.slotInfo {
-  font-size: 11px;
 }
 
 .slotChip {
@@ -369,13 +378,15 @@
   border-color: #5a3a4e;
 }
 
-[data-theme='dark'] .confirmButton {
+[data-theme='dark'] .confirmButton,
+[data-theme='dark'] .completeButton {
   background: #2e7d32;
   border-color: #2e7d32;
   color: #fff;
 }
 
-[data-theme='dark'] .confirmButton:hover {
+[data-theme='dark'] .confirmButton:hover,
+[data-theme='dark'] .completeButton:hover {
   background: #1b5e20;
   border-color: #1b5e20;
 }
@@ -492,7 +503,7 @@
   background: #fdecea;
 }
 
-/* ───── Тёмная тема (дополнение) ───── */
+/* ───── Тёмная тема (модальное окно) ───── */
 
 [data-theme='dark'] .modalTitle,
 [data-theme='dark'] .modalInputLabel {

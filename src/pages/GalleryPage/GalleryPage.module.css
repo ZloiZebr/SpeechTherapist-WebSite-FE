@@ -1,11 +1,14 @@
-.section {
+.page {
   padding: 0;
+  /* отступ под фиксированный хедер, чтобы заголовок не прятался под ним */
+  margin-top: 30px; /* подберите под фактическую высоту вашего хедера + небольшой зазор */
 }
 
 .title {
   font-size: 1.6rem;
   color: var(--accent-dark);
   margin: 0 0 6px;
+  text-align: center;
 }
 
 .subtitle {
@@ -20,16 +23,22 @@
   margin-bottom: 24px;
 }
 
-.tab {
-  padding: 8px 22px;
+.tab,
+.tabActive {
+  padding: 12px 44px;
   border: 1px solid var(--accent-dark);
   border-radius: 22px;
-  background: transparent;
-  color: var(--accent-dark);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
+  width: fit-content;
+  flex: 0 0 auto;
+}
+
+.tab {
+  background: transparent;
+  color: var(--accent-dark);
 }
 
 .tab:hover {
@@ -37,15 +46,8 @@
 }
 
 .tabActive {
-  padding: 8px 22px;
-  border: 1px solid var(--accent-dark);
-  border-radius: 22px;
   background: var(--accent-dark);
   color: #fff;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s;
 }
 
 .tabActive:hover {
