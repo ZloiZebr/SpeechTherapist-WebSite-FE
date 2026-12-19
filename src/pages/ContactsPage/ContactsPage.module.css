@@ -1,0 +1,132 @@
+.page {
+  max-width: var(--page-max-width);
+  margin: var(--header-offset) auto 0;
+  padding: 32px 16px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: var(--h1-size);
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: var(--subtitle-size);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* контакты уже, карта шире */
+  gap: 24px;
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.phone {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--btn-bg);
+  text-decoration: none;
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
+
+.qrRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr {
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--btn-bg);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere; /* длинная ссылка Max переносится, а не ломает вёрстку */
+}
+
+.socialLink:hover {
+  text-decoration: underline;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.address {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.mapWrap {
+  position: sticky; /* карта остаётся на экране при прокрутке колонки контактов */
+  top: 100px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  box-shadow: var(--shadow);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: none;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr; /* на телефоне — колонка контактов, под ней карта */
+  }
+
+  .mapWrap {
+    position: static;
+  }
+
+  .map {
+    height: 380px;
+  }
+}
