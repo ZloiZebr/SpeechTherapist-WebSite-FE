@@ -20,14 +20,15 @@
   color: #4a2040;
 }
 
-label {
+.card label {
   display: block;
   margin-bottom: 14px;
   font-size: 0.9rem;
   color: #3d2233;
+  text-align: center;
 }
 
-input {
+.card input {
   display: block;
   width: 100%;
   margin-top: 6px;
@@ -36,23 +37,26 @@ input {
   border-radius: 10px;
   font-size: 0.95rem;
   background: #fff;
+  text-align: center;
 }
 
-input:focus {
+.card input:focus {
   outline: 2px solid rgba(168, 50, 110, 0.4);
 }
 
-.error {
+.card .error {
+  display: block;
   color: #b3123f;
   font-size: 0.85rem;
   margin: 4px 0 10px;
+  text-align: center;
 }
 
-button {
+.card button {
   width: 100%;
   padding: 11px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: #a8326e;
   color: #fff;
   font-size: 1rem;
@@ -61,11 +65,11 @@ button {
   transition: background 0.2s;
 }
 
-button:hover:not(:disabled) {
+.card button:hover:not(:disabled) {
   background: #8a2b60;
 }
 
-button:disabled {
+.card button:disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -80,4 +84,78 @@ button:disabled {
 .hint a {
   color: #8a2b60;
   font-weight: 700;
+}
+
+/* ── Модальное окно успеха ── */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #8a2b60;
+  padding: 28px 32px;
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modalTitle {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  color: #4a1933;
+}
+
+.modalText {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: #333;
+}
+
+.modalButton {
+  background: var(--btn-bg, #8a2b60);
+  color: var(--btn-text, #fff);
+  font-size: 14px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modalButton:hover {
+  background: #a03a73;
+}
+
+/* ── Тёмная тема ── */
+
+[data-theme='dark'] .modal {
+  background: var(--card);
+  border-color: var(--accent-dark);
+}
+
+[data-theme='dark'] .modalTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .modalText {
+  color: var(--text);
+}
+
+[data-theme='dark'] .modalButton {
+  background: var(--accent-dark);
+  color: #4a2040;
+}
+
+[data-theme='dark'] .modalButton:hover {
+  background: #c9a3bd;
 }

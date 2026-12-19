@@ -13,6 +13,7 @@ function Register() {
 
   const [form, setForm] = useState({ email: '', name: '', surname: '', password: '' });
   const [validationErrors, setValidationErrors] = useState({});
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const setField = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -28,7 +29,7 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errors = validateForm();
-    
+
     if (Object.keys(errors).length > 0) {
       setValidationErrors(errors);
       return;
@@ -39,13 +40,18 @@ function Register() {
         email: form.email,
         password: form.password,
         name: form.name,
-        surname: form.surname
+        surname: form.surname,
       })).unwrap();
-      navigate('/');
+      setShowSuccessModal(true); // вместо мгновенного редиректа — показываем модалку
     } catch (error) {
       console.error('Ошибка регистрации:', error);
       setValidationErrors({ general: error.message });
     }
+  };
+
+  const handleCloseModal = () => {
+    setShowSuccessModal(false);
+    navigate('/'); // после регистрации пользователь уже авторизован
   };
 
   return (
@@ -55,43 +61,43 @@ function Register() {
 
         <label>
           Имя
-          <input 
-            value={form.name} 
-            onChange={setField('name')} 
-            required 
+          <input
+            value={form.name}
+            onChange={setField('name')}
+            required
           />
           {validationErrors.name && <span className={styles.error}>{validationErrors.name}</span>}
         </label>
 
         <label>
           Фамилия
-          <input 
-            value={form.surname} 
-            onChange={setField('surname')} 
-            required 
+          <input
+            value={form.surname}
+            onChange={setField('surname')}
+            required
           />
           {validationErrors.surname && <span className={styles.error}>{validationErrors.surname}</span>}
         </label>
 
         <label>
           Email
-          <input 
-            type="email" 
-            value={form.email} 
-            onChange={setField('email')} 
-            required 
+          <input
+            type="email"
+            value={form.email}
+            onChange={setField('email')}
+            required
           />
           {validationErrors.email && <span className={styles.error}>{validationErrors.email}</span>}
         </label>
 
         <label>
           Пароль (минимум 8 символов)
-          <input 
-            type="password" 
-            minLength={8} 
-            value={form.password} 
-            onChange={setField('password')} 
-            required 
+          <input
+            type="password"
+            minLength={8}
+            value={form.password}
+            onChange={setField('password')}
+            required
           />
           {validationErrors.password && <span className={styles.error}>{validationErrors.password}</span>}
         </label>
@@ -106,6 +112,29 @@ function Register() {
           Уже есть аккаунт? <Link to="/login">Войти</Link>
         </p>
       </form>
+
+      {showSuccessModal && (
+        <div className={styles.modalOverlay} onClick={handleCloseModal}>
+          <div
+            className={styles.modal}
+            onClick={(e) => e.stopPropagation()} // клик внутри не закрывает окно
+            role="dialog"
+            aria-modal="true"
+          >
+            <h2 className={styles.modalTitle}>Регистрация успешна!</h2>
+            <p className={styles.modalText}>
+              Теперь вы можете войти в личный кабинет.
+            </p>
+            <button
+              type="button"
+              className={styles.modalButton}
+              onClick={handleCloseModal}
+            >
+              Продолжить
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -11,6 +11,7 @@ import { bookingReducer } from '@/store/slices/booking';
 import feedbackAdminReducer from '@/store/slices/feedbackAdmin';
 import adminUsersReducer from '@/store/slices/adminUsers';
 import { reviewsReducer } from '@/store/slices/reviews';
+import { statsReducer } from './slices/stats';
 
 export default configureStore({
   reducer: {
@@ -24,6 +25,7 @@ export default configureStore({
     feedbackAdmin: feedbackAdminReducer,
     adminUsers: adminUsersReducer,
     reviews: reviewsReducer,
+    stats: statsReducer,
     services,
   },
 })

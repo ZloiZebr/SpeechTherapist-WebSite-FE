@@ -20,14 +20,15 @@
   color: #4a2040;
 }
 
-label {
+.card label {
   display: block;
   margin-bottom: 14px;
   font-size: 0.9rem;
   color: #3d2233;
+  text-align: center;
 }
 
-input {
+.card input {
   display: block;
   width: 100%;
   margin-top: 6px;
@@ -36,23 +37,26 @@ input {
   border-radius: 10px;
   font-size: 0.95rem;
   background: #fff;
+  text-align: center;
 }
 
-input:focus {
+.card input:focus {
   outline: 2px solid rgba(168, 50, 110, 0.4);
 }
 
-.error {
+.card .error {
+  display: block;
   color: #b3123f;
   font-size: 0.85rem;
   margin: 4px 0 10px;
+  text-align: center;
 }
 
-button {
+.card button {
   width: 100%;
   padding: 11px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: #a8326e;
   color: #fff;
   font-size: 1rem;
@@ -61,11 +65,11 @@ button {
   transition: background 0.2s;
 }
 
-button:hover:not(:disabled) {
+.card button:hover:not(:disabled) {
   background: #8a2b60;
 }
 
-button:disabled {
+.card button:disabled {
   opacity: 0.6;
   cursor: default;
 }

@@ -135,6 +135,30 @@
   text-align: center;
 }
 
+.procedureWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.procedureBtn {
+  display: inline-block;
+  padding: 10px 24px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: rgba(236, 159, 192, 0.25);
+  border: 1px solid rgba(168, 50, 110, 0.4);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.procedureBtn:hover {
+  background: rgba(168, 50, 110, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 50, 110, 0.2);
+}
+
 /* ───── Тёмная тема ───── */
 
 [data-theme='dark'] .title {
@@ -152,4 +176,13 @@
 
 [data-theme='dark'] .linkButton {
   color: var(--accent-dark);
+}
+
+[data-theme='dark'] .procedureBtn {
+  background: rgba(236, 159, 192, 0.12);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .procedureBtn:hover {
+  background: rgba(236, 159, 192, 0.22);
 }

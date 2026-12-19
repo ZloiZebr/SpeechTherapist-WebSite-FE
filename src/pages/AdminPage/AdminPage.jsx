@@ -13,6 +13,7 @@ import AdminUsers from '@/components/AdminUsers/AdminUsers';
 import ProfileData from '@/components/ProfileData'
 import AdminSchedule from '@/components/AdminSchedule';
 import ReviewsModeration from '@/components/ReviewsModeration/ReviewsModeration';
+import AdminStats from '@/components/AdminStats/AdminStats';
 
 
 // порядок кнопок в ассайде
@@ -54,9 +55,7 @@ const AdminPage = () => {
           {activeSection === 'services' && <AdminServices />}
           {activeSection === 'articles' && <ArticleCreate />}
           {activeSection === 'users' && <AdminUsers />}
-          {activeSection === 'stats' && (
-            <p className={styles.placeholder}>Раздел «Статистика» — в разработке</p>
-          )}
+          {activeSection === 'stats' && <AdminStats />}
           {activeSection === 'shedule' && <AdminSchedule />}
           {activeSection === 'profile' && <ProfileData />}
         </main>

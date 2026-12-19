@@ -19,11 +19,16 @@
   align-items: flex-start;
 }
 
+/* Базовый контент: тянется от левого края страницы до ассайда */
 .content {
   flex: 1;
   min-width: 0;
-  max-width: 480px;   /* ширина карточки профиля, подберите по вкусу */
-  margin: 0 auto;     /* центрирует карточку в свободной от ассайда зоне */
+}
+
+/* Карточный вид — только для вкладки «Мои данные» */
+.contentProfile {
+  max-width: 480px;
+  margin: 0 auto;
   background: #fff;
   border: 1px solid #8a2b60;
   border-radius: 12px;
@@ -127,7 +132,7 @@
   color: var(--accent-dark);
 }
 
-[data-theme='dark'] .content {
+[data-theme='dark'] .contentProfile {
   background: var(--card);
   border-color: var(--accent-dark);
 }

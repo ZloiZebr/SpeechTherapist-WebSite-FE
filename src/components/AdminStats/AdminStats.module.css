@@ -1,0 +1,48 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;   /* карточка по центру страницы */
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+.cardNote {
+  margin: 2px 0 16px;
+  font-size: 13px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.noteError {
+  font-size: 14px;
+  color: #c62828;
+  text-align: center;
+}

@@ -1,0 +1,162 @@
+/* src/components/BookingHistory/BookingHistory.module.css */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0 8px; /* небольшой симметричный отступ от краёв */
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #8a2b60;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  table-layout: fixed;
+}
+
+.table th {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.table td {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  border-top: 1px solid var(--item-bg-hover);
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.table tbody tr:hover {
+  background: var(--item-bg);
+}
+
+.nameCell {
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+
+.centerCell {
+  text-align: center;
+}
+
+.notesCell {
+  font-size: 13px;
+  color: var(--text-light);
+  text-align: left;
+}
+
+.sectionTitle {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+.subTitle {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--item-bg-hover);
+  margin: 24px 0;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.statusConfirmed {
+  background: #d9f2e0;
+  color: #1d6b3a;
+}
+
+.statusCancelledSelf {
+  background: #fdecea;
+  color: #a13a2e;
+}
+
+.statusCancelledAdmin {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.note {
+  color: #666;
+  font-size: 15px;
+  text-align: center;
+}
+
+.noteError {
+  color: #c62828;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .table {
+    table-layout: auto;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .note {
+  color: var(--text-light);
+}
+
+[data-theme='dark'] .noteError {
+  color: #e57373;
+}
+
+[data-theme='dark'] .sectionTitle,
+[data-theme='dark'] .subTitle {
+  color: var(--accent-dark);
+}
+
+[data-theme='dark'] .statusConfirmed {
+  background: #143a24;
+  color: #7fd8a0;
+}
+
+[data-theme='dark'] .statusCancelledSelf {
+  background: #4a1c15;
+  color: #f2a79c;
+}
+
+[data-theme='dark'] .statusCancelledAdmin {
+  background: #4a3f14;
+  color: #f0d96b;
+}
+
+.table {
+  width: 100%;
+}

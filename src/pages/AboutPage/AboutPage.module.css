@@ -1,0 +1,149 @@
+.page {
+  max-width: var(--page-max-width);
+  margin: var(--header-offset) auto 0;
+  padding: 32px 16px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: var(--h1-size);
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: var(--subtitle-size);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.photoWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.photo {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 24px;        /* квадрат со скруглёнными краями */
+  border: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+/* ── Блок «Мой путь специалиста-логопеда» ── */
+
+.journey {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  line-height: 1.55;
+}
+
+.journeyItem + .journeyItem {
+  margin-top: 12px;
+}
+
+.journeyText {
+  margin: 0;
+}
+
+.journeyIcon {
+  margin-right: 8px;
+}
+
+.journeyList {
+  margin: 8px 0 0;
+  padding-left: 30px;
+}
+
+.journeyList li {
+  margin-bottom: 4px;
+}
+
+.journeyImportant {
+  margin: 0;
+  font-weight: 700;
+  color: #b23a4e;
+}
+
+/* ── Плашки образования внутри «Моего пути» ── */
+
+.eduList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eduItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  background: var(--item-bg);
+  border: 1px solid rgba(216, 160, 195, 0.3);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.eduType {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border-radius: 10px;
+  padding: 3px 12px;
+}
+
+.eduHonors {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: rgba(236, 159, 192, 0.25);
+  border-radius: 10px;
+  padding: 2px 12px;
+}
+
+.eduTitle {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.eduDetail {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .journey {
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .journeyImportant {
+  color: #e57373;
+}

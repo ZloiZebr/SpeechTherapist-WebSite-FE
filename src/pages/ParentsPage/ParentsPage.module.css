@@ -1,15 +1,75 @@
-/* ParentsPage.module.css */
-.container {
-  padding: 20px;
-  background-color: var(--card);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  margin: 20px;
+.page {
+  max-width: var(--page-max-width);
+  margin: var(--header-offset) auto 0;
+  padding: 32px 16px;
 }
 
 .title {
-  font-size: 2rem;
+  margin: 0 0 8px;
+  font-size: var(--h1-size);
   color: var(--accent-dark);
   text-align: center;
-  margin-bottom: 24px;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: var(--subtitle-size);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.navButtons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.backBtn {
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--accent-dark);
+  background: rgba(236, 159, 192, 0.25);
+  border: 1px solid rgba(168, 50, 110, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.backBtn:hover {
+  background: rgba(168, 50, 110, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 50, 110, 0.2);
+}
+
+.homeBtn {
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--accent-dark);
+  background: rgba(236, 159, 192, 0.25);
+  border: 1px solid rgba(168, 50, 110, 0.4);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.homeBtn:hover {
+  background: rgba(168, 50, 110, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 50, 110, 0.2);
+}
+
+/* ───── Тёмная тема ───── */
+
+[data-theme='dark'] .backBtn,
+[data-theme='dark'] .homeBtn {
+  background: rgba(236, 159, 192, 0.12);
+  border-color: var(--item-bg-hover);
+}
+
+[data-theme='dark'] .backBtn:hover,
+[data-theme='dark'] .homeBtn:hover {
+  background: rgba(236, 159, 192, 0.22);
 }

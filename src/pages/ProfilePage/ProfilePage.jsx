@@ -3,6 +3,7 @@ import styles from './ProfilePage.module.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ProfileData from '@/components/ProfileData';
+import BookingHistory from '@/components/BookingHistory/BookingHistory';
 
 // порядок кнопок в ассайде
 const SECTIONS = [
@@ -20,11 +21,13 @@ const ProfilePage = () => {
 
       <div className={styles.layout}>
         {/* Контент слева */}
-        <main className={styles.content}>
+        <main
+          className={`${styles.content} ${
+            activeSection === 'profile' ? styles.contentProfile : ''
+          }`}
+        >
           {activeSection === 'profile' && <ProfileData />}
-          {activeSection === 'history' && (
-            <p className={styles.placeholder}>Раздел «История» — в разработке</p>
-          )}
+          {activeSection === 'history' && <BookingHistory />}
         </main>
 
         {/* Ассайд с навигацией справа */}

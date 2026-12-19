@@ -1,5 +1,6 @@
 // src/pages/ServicesPage/ServicesPage.jsx
 import styles from './ServicesPage.module.css';
+import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -53,6 +54,12 @@ const ServicesPage = () => {
       <p className={styles.subtitle}>
         Занятия и абонементы. Нажмите «Получить услугу», чтобы оформить её на себя.
       </p>
+
+      <div className={styles.procedureWrap}>
+        <Link to="/procedure" className={styles.procedureBtn}>
+          Порядок оказания услуг
+        </Link>
+      </div>
 
       {status === 'loading' && <p className={styles.note}>Загрузка услуг...</p>}
       {status === 'failed' && <p className={styles.noteError}>{error}</p>}

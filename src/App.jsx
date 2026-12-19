@@ -20,6 +20,8 @@ import MyServices from '@/pages/MyServices/MyServices';
 import BookingPage from '@/pages/BookingPage/BookingPage';
 import ReviewsPage from '@/pages/ReviewsPage/ReviewsPage';
 import ContactsPage from './pages/ContactsPage/ContactsPage';
+import AboutPage from './pages/AboutPage/AboutPage';
+import ProcedurePage from './pages/ProcedurePage/ProcedurePage';
 
 // временные заглушки для ещё не готовых страниц
 const Placeholder = ({ title }) => (
@@ -47,11 +49,12 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/articles/:slug" element={<ArticlePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/about" element={<Placeholder title="Обо мне" />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/my-services" element={<MyServices />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/procedure" element={<ProcedurePage />} />
           <Route path="/booking/:serviceId" element={<BookingPage />} />
           <Route
             path="/admin"
